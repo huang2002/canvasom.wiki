@@ -47,4 +47,8 @@ const root = new COM.Root();
 
 *The API reference is written in [TypeScript](https://www.typescriptlang.org/) style.*
 
+### common
+
+- [Bounds](Bounds.md)
+
 (TBC)
