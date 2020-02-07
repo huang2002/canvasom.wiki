@@ -50,5 +50,6 @@ const root = new COM.Root();
 ### common
 
 - [Bounds](Bounds.md)
+- [Schedule](Schedule.md)
 
 (TBC)
