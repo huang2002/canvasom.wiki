@@ -17,5 +17,6 @@
 ## graphics
 
 - [Arc](Arc.md)
+- [Image](Image.md)
 
 (TBC)
