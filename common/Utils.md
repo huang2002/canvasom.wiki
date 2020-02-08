@@ -110,5 +110,4 @@ namespace Utils {
     ): (...args: T) => void;
 
 }
-
 ```
