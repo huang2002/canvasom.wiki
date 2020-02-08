@@ -6,25 +6,9 @@
  * @param T the type of event data
  */
 interface EventOptions<T> {
-
-    /**
-     * Whether the default action can be canceled
-     */
     cancelable?: boolean;
-
-    /**
-     * Whether the event bubbles
-     */
     bubbles?: boolean;
-
-    /**
-     * The event target
-     */
     target?: EventTarget | null;
-
-    /**
-     * The event data
-     */
     data: Readonly<T>;
 }
 
