@@ -4,7 +4,7 @@
 
 - [Usage](#usage)
 - [Environment Requirements](#environment-requirements)
-- [API Reference](#api-reference)
+- [Getting Started](#getting-started)
 
 ## Usage
 
@@ -43,13 +43,6 @@ const root = new COM.Root();
 
 > Note: remember to replace `latest` in the script tag with the exact version you are using to avoid breaking your code.
 
-## API Reference
+## Getting Started
 
-*The API reference is written in [TypeScript](https://www.typescriptlang.org/) style.*
-
-### common
-
-- [Bounds](Bounds.md)
-- [Schedule](Schedule.md)
-
-(TBC)
+- [API Reference](API.md)
