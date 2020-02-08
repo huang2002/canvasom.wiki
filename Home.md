@@ -45,4 +45,4 @@ const root = new COM.Root();
 
 ## Getting Started
 
-- [API Reference](API.md)
+- [API Reference](API)

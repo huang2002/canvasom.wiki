@@ -4,20 +4,20 @@
 
 ## common
 
-- [Bounds](Bounds.md)
-- [Schedule](Schedule.md)
-- [Style](Style.md)
-- [Utils](Utils.md)
+- [Bounds](Bounds)
+- [Schedule](Schedule)
+- [Style](Style)
+- [Utils](Utils)
 
 ## events
 
-- [Event](Event.md)
-- [EventTarget](EventTarget.md)
+- [Event](Event)
+- [EventTarget](EventTarget)
 
 ## graphics
 
-- [Arc](Arc.md)
-- [Image](Image.md)
-- [Line](Line.md)
+- [Arc](Arc)
+- [Image](Image)
+- [Line](Line)
 
 (TBC)
