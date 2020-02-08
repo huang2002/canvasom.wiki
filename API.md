@@ -18,5 +18,6 @@
 
 - [Arc](Arc.md)
 - [Image](Image.md)
+- [Line](Line.md)
 
 (TBC)
