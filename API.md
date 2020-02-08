@@ -12,5 +12,6 @@
 ## events
 
 - [Event](Event.md)
+- [EventTarget](EventTarget.md)
 
 (TBC)
