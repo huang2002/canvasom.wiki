@@ -1,14 +1,8 @@
 # Bounds
 
 ```ts
-/**
- * The class of bounds objects
- */
 class Bounds {
 
-    /**
-     * The top/right/bottom/left/width/height of the bounds
-     */
     top: number;
     right: number;
     bottom: number;

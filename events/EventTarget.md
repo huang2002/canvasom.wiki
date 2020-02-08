@@ -1,14 +1,8 @@
 # EventTarget
 
 ```ts
-/**
- * The type of event listeners
- */
 type Listener = (event: Event<any>) => void;
 
-/**
- * The class of event targets
- */
 class EventTarget {
 
     /**
@@ -32,7 +26,6 @@ class EventTarget {
     removeListener(type: string, listener: Listener, once?: boolean): this;
 
     /**
-     * Dispatch a event
      * @returns event.defaultPrevented
      */
     dispatchEvent(event: Event<unknown>): boolean;

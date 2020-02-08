@@ -1,14 +1,8 @@
 # Utils
 
 ```ts
-/**
- * The namespace of utilities
- */
 namespace Utils {
 
-    /**
-     * Some constants
-     */
     namespace Const {
 
         /**

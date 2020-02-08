@@ -1,10 +1,6 @@
 # Event
 
 ```ts
-/**
- * The interface of event options
- * @param T the type of event data
- */
 interface EventOptions<T> {
     cancelable?: boolean;
     bubbles?: boolean;
@@ -12,20 +8,10 @@ interface EventOptions<T> {
     data: Readonly<T>;
 }
 
-/**
- * The class of events
- */
 class Event<T> {
 
-    /**
-     * @param type The event type
-     * @param options The event options
-     */
     constructor(type: string, options?: EventOptions<T>);
 
-    /**
-     * The event type
-     */
     readonly type: string;
 
     /**
@@ -38,14 +24,8 @@ class Event<T> {
      */
     readonly bubbles: boolean;
 
-    /**
-     * The event target
-     */
     readonly target: EventTarget | null;
 
-    /**
-     * The event data
-     */
     readonly data: Readonly<T>;
 
     /**

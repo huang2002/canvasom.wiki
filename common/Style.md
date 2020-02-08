@@ -99,9 +99,6 @@ interface CanvasStyle {
 
 }
 
-/**
- * The namespace of style-related APIs
- */
 namespace Style {
 
     /**

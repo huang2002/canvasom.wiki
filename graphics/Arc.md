@@ -1,9 +1,6 @@
 # Arc
 
 ```ts
-/**
- * The interface of arc options
- */
 interface ArcOptions extends ShapeOptions {
     startAngle?: number;
     endAngle?: number;
@@ -11,9 +8,6 @@ interface ArcOptions extends ShapeOptions {
     anticlockwise?: boolean;
 }
 
-/**
- * The class of arcs
- */
 class Arc extends Shape {
 
     static defaults: Partial<ArcOptions>;

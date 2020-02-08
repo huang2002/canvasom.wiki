@@ -1,9 +1,6 @@
 # Schedule
 
 ```ts
-/**
- * The namespace of schedule-related APIs
- */
 namespace Schedule {
 
     /**
