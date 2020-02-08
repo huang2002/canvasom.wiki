@@ -14,4 +14,8 @@
 - [Event](Event.md)
 - [EventTarget](EventTarget.md)
 
+## graphics
+
+- [Arc](Arc.md)
+
 (TBC)
