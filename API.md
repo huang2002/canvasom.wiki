@@ -22,5 +22,6 @@
 - [Rect](Rect.md)
 - [Sector](Sector.md)
 - [Shape](Shape.md)
+- [Text](Text.md)
 
 (TBC)
