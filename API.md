@@ -4,24 +4,24 @@
 
 ## common
 
-- [Bounds](Bounds.md)
-- [Schedule](Schedule.md)
-- [Style](Style.md)
-- [Utils](Utils.md)
+- [Bounds](Bounds)
+- [Schedule](Schedule)
+- [Style](Style)
+- [Utils](Utils)
 
 ## events
 
-- [Event](Event.md)
-- [EventTarget](EventTarget.md)
+- [Event](Event)
+- [EventTarget](EventTarget)
 
 ## graphics
 
-- [Arc](Arc.md)
-- [Image](Image.md)
-- [Line](Line.md)
-- [Rect](Rect.md)
-- [Sector](Sector.md)
-- [Shape](Shape.md)
-- [Text](Text.md)
+- [Arc](Arc)
+- [Image](Image)
+- [Line](Line)
+- [Rect](Rect)
+- [Sector](Sector)
+- [Shape](Shape)
+- [Text](Text)
 
 (TBC)

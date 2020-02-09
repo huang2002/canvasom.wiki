@@ -1,4 +1,4 @@
 # Documentation of `canvasom`
 
-- [Home Page](Home.md)
-- [API Reference](API.md)
+- [Home Page](Home)
+- [API Reference](API)
