@@ -20,5 +20,6 @@
 - [Image](Image.md)
 - [Line](Line.md)
 - [Rect](Rect.md)
+- [Sector](Sector.md)
 
 (TBC)
