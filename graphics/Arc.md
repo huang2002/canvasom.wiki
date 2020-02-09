@@ -19,6 +19,10 @@ class Arc extends Shape {
     startAngle: number;
     endAngle: number;
     radius: number;
+
+    /**
+     * @default false
+     */
     anticlockwise: boolean;
 
 }
