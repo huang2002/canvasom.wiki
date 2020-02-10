@@ -31,5 +31,6 @@
 ## nodes
 
 - [create](create)
+- [detectTarget](detectTarget)
 
 (TBC)
