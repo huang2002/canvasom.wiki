@@ -32,5 +32,6 @@
 
 - [create](create)
 - [detectTarget](detectTarget)
+- [Group](Group)
 
 (TBC)
