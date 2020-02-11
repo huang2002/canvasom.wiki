@@ -6,15 +6,15 @@ type NodeConstructor<T extends Node, U> = new (options: U) => T;
 /**
  * The node registry that maps node tags to their constructors
  * Initial map:
- * 'arc' -> Arc
- * 'line' -> Line
- * 'rect' -> Rect
- * 'sector' -> Sector
- * 'text' -> Text
- * 'image' -> Image
- * 'root' -> Root
- * 'group' -> Group
- * 'scrollview' -> ScrollView
+ * - 'arc' -> Arc
+ * - 'line' -> Line
+ * - 'rect' -> Rect
+ * - 'sector' -> Sector
+ * - 'text' -> Text
+ * - 'image' -> Image
+ * - 'root' -> Root
+ * - 'group' -> Group
+ * - 'scrollview' -> ScrollView
  */
 const registry: Map<string, NodeConstructor<any, any>>;
 
