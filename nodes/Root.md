@@ -109,7 +109,10 @@ class Root extends Node {
     height: number;
 
     /**
-     * The sizing strategy (used to instruct the resizing)
+     * The sizing strategy used to instruct the resizing
+     * (the sizing is based on the bounding client rect
+     * of the parent node of the canvas; sizing will be
+     * skipped if the canvas have no parent node)
      */
     sizing: SizingStrategy | null;
 
