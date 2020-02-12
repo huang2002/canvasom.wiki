@@ -36,6 +36,7 @@ interface PointerEventData {
  * - pointermove
  * - pointerup
  * - wheel
+ * - click
  *
  * @example
  * ```js
@@ -102,6 +103,13 @@ class Root extends Node {
      * listener is created and attached.
      */
     readonly sizingDelay: number;
+
+    /**
+     * A `pointerdown` event record (id -> event)
+     * (after a `pointerup` event happens, its
+     * corresponding `pointerdown` event will be deleted)
+     */
+    readonly pointerInit: Map<number, PointerEvent>;
 
     /**
      * The resize listener used internally
