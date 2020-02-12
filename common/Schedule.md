@@ -16,9 +16,12 @@ namespace Schedule {
     function unmark(node: Node): void;
 
     /**
-     * Get a promise that resolves when next tick is about to end
+     * Register a callback that will be invoked when
+     * next tick is about to end; or, get a promise
+     * that will be resolved at that time
      * (after all updates are finished)
      */
+    function nextTick(callback: () => void): void;
     function nextTick(): Promise<void>;
 
 }
