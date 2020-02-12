@@ -4,6 +4,13 @@
 interface PointerEventData {
 
     /**
+     * The pointer id
+     * (native touch identifier for touch-caused
+     * events and -1 for mouse-caused events)
+     */
+    id: number;
+
+    /**
      * The position where this event happened
      * (in canvas coordinates where the node is)
      */
