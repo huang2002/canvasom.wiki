@@ -13,6 +13,8 @@ interface ScrollViewOptions extends NodeOptions {
     vertical?: boolean;
     width: number;
     height: number;
+    offsetWidth?: number;
+    offsetHeight?: number;
     pixelScale?: number;
     lineScale?: number;
     pageScale?: number;
@@ -33,12 +35,6 @@ class ScrollView extends Node {
     readonly offsetY: number;
 
     /**
-     * Computed content size
-     */
-    readonly offsetWidth: number;
-    readonly offsetHeight: number;
-
-    /**
      * Whether the view can scroll horizontally/vertically
      * @default false (both)
      */
@@ -51,6 +47,13 @@ class ScrollView extends Node {
      */
     width: number;
     height: number;
+
+    /**
+     * The content size
+     * (also affects the scrolling boundary)
+     */
+    offsetWidth: number;
+    offsetHeight: number;
 
     /**
      * The scrolling scale of different scrolling modes
