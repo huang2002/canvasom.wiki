@@ -24,5 +24,6 @@ class Bounds {
      * Tells whether the given position is inside the bounds
      */
     containsPoint(x: number, y: number): boolean;
+
 }
 ```
