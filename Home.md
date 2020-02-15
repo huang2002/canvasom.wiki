@@ -43,6 +43,19 @@ const root = new COM.Root();
 
 > Note: remember to replace `latest` in the script tag with the exact version you are using to avoid breaking your code.
 
+## Environment Requirements
+
+`canvasom` depends on some features like `Map` and `requestAnimationFrame`. So, if you want to use `canvasom` in some older environments that don't support them, remember to include a polyfill lib to fix them.
+
+For instance, include [`hpolyfill`](https://github.com/huang2002/hpolyfill) by putting one of the following script tags in your HTML: (It should be put before other script tags.)
+
+```html
+<!-- via jsdelivr: -->
+<script type="text/javascript" crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/hpolyfill@latest/dist/index.js"></script>
+<!-- or via unpkg: -->
+<script type="text/javascript" crossorigin="anonymous" src="https://unpkg.com/hpolyfill@latest/dist/index.js"></script>
+```
+
 ## Getting Started
 
 - [API Reference](API)
