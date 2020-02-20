@@ -3,6 +3,17 @@
 ```ts
 type Listener = (event: Event<any>) => void;
 
+interface ListenerDeclaration {
+    [type: string]: Listener | {
+        listener: Listener;
+        once: boolean;
+    };
+}
+
+type EventTargetOptions = Partial<{
+    listeners: ListenerDeclaration;
+}>;
+
 class EventTarget {
 
     /**
@@ -10,6 +21,26 @@ class EventTarget {
      * (if an event bubbles, it will spread to the parent)
      */
     protected _parent: EventTarget | null;
+
+    /**
+     * A utility setter that enables you to
+     * set several listeners at one time
+     * @example
+     * ```js
+     * eventTarget.listeners = {
+     *     pointerup: (event) => {
+     *         // ...
+     *     },
+     *     pointermove: {
+     *         listener: (event) => {
+     *             // ...
+     *         },
+     *         once: true
+     *     }
+     * };
+     * ```
+     */
+    set listeners(listeners: ListenerDeclaration);
 
     /**
      * Add a listener the given type of event

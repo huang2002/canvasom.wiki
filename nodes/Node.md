@@ -1,13 +1,6 @@
 # Node
 
 ```ts
-interface ListenerDeclaration {
-    [type: string]: Listener | {
-        listener: Listener;
-        once: boolean;
-    };
-}
-
 type NodeOptions = Partial<{
     id: string;
     classNames: string[];
@@ -17,7 +10,6 @@ type NodeOptions = Partial<{
     x: number;
     y: number;
     style: Partial<CanvasStyle>;
-    listeners: ListenerDeclaration;
 }>;
 
 /**
@@ -117,26 +109,6 @@ abstract class Node extends EventTarget {
      * The parent node of this node
      */
     readonly parentNode: Node | null;
-
-    /**
-     * A utility setter that lets you set several
-     * listeners at one time
-     * @example
-     * ```js
-     * node.listeners = {
-     *     pointerup: (event) => {
-     *         // ...
-     *     },
-     *     pointermove: {
-     *         listener: (event) => {
-     *             // ...
-     *         },
-     *         once: true
-     *     }
-     * };
-     * ```
-     */
-    set listeners(listeners: ListenerDeclaration);
 
     /**
      * Tells whether the given node is a child of
