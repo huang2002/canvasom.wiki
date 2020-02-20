@@ -6,6 +6,9 @@ interface ScrollEventData {
     deltaY: number;
 }
 
+/**
+ * Emits on the scroll view that is scrolling
+ */
 type ScrollEvent = Event<ScrollEventData>;
 
 interface ScrollViewOptions extends NodeOptions {
