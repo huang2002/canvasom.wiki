@@ -71,6 +71,11 @@ namespace Utils {
     function clamp(value: number, min: number, max: number): number;
 
     /**
+     * @returns a + (b - a) * k
+     */
+    function mix: (a: number, b: number, k: number): number;
+
+    /**
      * Get all the roots of the given node
      */
     function getRoots(node: Node): Root[];
