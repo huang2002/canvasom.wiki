@@ -24,5 +24,17 @@ namespace Schedule {
     function nextTick(callback: () => void): void;
     function nextTick(): Promise<void>;
 
+    /**
+     * Register an animation
+     * (animations are automatically registered in `animation.start`)
+     */
+    function registerAnimation(animation: Animation<any>): void;
+
+    /**
+     * Remove an animation
+     * (animations are automatically removed when stopped)
+     */
+    function removeAnimation(animation: Animation<any>): void;
+
 }
 ```

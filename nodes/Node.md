@@ -191,5 +191,11 @@ abstract class Node extends EventTarget {
      */
     updateStyle(properties: Partial<CanvasStyle>): this;
 
+    /**
+     * Create an animation effect on the node
+     * (the animation will be started immediately)
+     */
+    animate(options: AnimationOptions<this, ThisType<this>>): Animation<this>;
+
 }
 ```
