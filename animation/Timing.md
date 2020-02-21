@@ -21,7 +21,7 @@ namespace Timing {
     const easeOut: TimingFunction;
     const easeInOut: TimingFunction;
 
-    const steps: (stepCount: number, start?: boolean) => TimingFunction;
+    function steps(stepCount: number, start?: boolean): TimingFunction;
 
 }
 ```
