@@ -2,6 +2,11 @@
 
 *The API reference is written in [TypeScript](https://www.typescriptlang.org/) style.*
 
+## animation
+
+- [Animation](Animation)
+- [Timing](Timing)
+
 ## common
 
 - [Bounds](Bounds)
