@@ -1,4 +1,4 @@
-# ScrollView
+# Scroll
 
 ```ts
 interface ScrollEventData {
@@ -11,7 +11,7 @@ interface ScrollEventData {
  */
 type ScrollEvent = Event<ScrollEventData>;
 
-interface ScrollViewOptions extends NodeOptions {
+interface ScrollOptions extends NodeOptions {
     horizontal?: boolean;
     vertical?: boolean;
     width: number;
@@ -23,11 +23,14 @@ interface ScrollViewOptions extends NodeOptions {
     pageScale?: number;
 }
 
-class ScrollView extends Node {
+/**
+ * The class of scroll view containers
+ */
+class Scroll extends Node {
 
-    static defaults: Partial<ScrollViewOptions>;
+    static defaults: Partial<ScrollOptions>;
 
-    constructor(options: Readonly<ScrollViewOptions>);
+    constructor(options: Readonly<ScrollOptions>);
 
     readonly tag = "scrollview";
 

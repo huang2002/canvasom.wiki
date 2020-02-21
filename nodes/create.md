@@ -14,7 +14,7 @@ type NodeConstructor<T extends Node, U> = new (options: U) => T;
  * - 'image' -> Image
  * - 'root' -> Root
  * - 'group' -> Group
- * - 'scrollview' -> ScrollView
+ * - 'scroll' -> Scroll
  * - 'center' -> Center
  */
 const registry: Map<string, NodeConstructor<any, any>>;
