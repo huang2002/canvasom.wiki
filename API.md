@@ -26,6 +26,7 @@
 
 ## layouts
 
+- [Center](Center)
 - [ScrollView](ScrollView)
 
 ## nodes
