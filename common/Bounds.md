@@ -16,6 +16,16 @@ class Bounds {
     init(x: number, y: number): void;
 
     /**
+     * Move the bounds by (dx, dy)
+     */
+    move(dx: number, dy: number): void;
+
+    /**
+     * Move the bounds to (x, y)
+     */
+    moveTo(x: number, y: number): void;
+
+    /**
      * Adjust the bounds to contain the bounds of the given canvas nodes
      */
     contain(nodes: Node[]): void;
