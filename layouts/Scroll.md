@@ -32,7 +32,7 @@ class Scroll extends Node {
 
     constructor(options: Readonly<ScrollOptions>);
 
-    readonly tag = "scrollview";
+    readonly tag = "scroll";
 
     /**
      * Current scrolling offset
