@@ -21,8 +21,8 @@ class Center extends Node {
     readonly tag = "center";
 
     /**
-     * The direction in which the child nodes
-     * should be centered
+     * The direction in which child
+     * nodes should be centered
      */
     direction: CenterDirection;
 
