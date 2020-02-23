@@ -133,11 +133,17 @@ abstract class Node extends EventTarget {
 
     /**
      * A computing hook
-     * (By default, the `compute` methods of child nodes
-     * are invoked in this hook; you can override this
-     * with your own implemention if needed)
+     * (you can refer to the source code of
+     * implementions if you need to override this)
      */
-    protected _compute(): void;
+    protected _compute?(): void;
+
+    /**
+     * A layout hook
+     * (you can refer to the source code of
+     * implementions if you need to override this)
+     */
+    protected _align?(): void;
 
     /**
      * Used internally to compute node states
