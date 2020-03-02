@@ -24,6 +24,10 @@ abstract class Shape extends Node implements Required<ShapeOptions> {
 
     /**
      * Illustrate the path of the shape
+     * (when implementing your custom shape, note that
+     * the context will be automatically translated to
+     * position (this.left, this.top). So, you illustrate
+     * your path as if the shape were at position (0, 0).)
      */
     abstract path(context: CanvasRenderingContext2D): void;
 
