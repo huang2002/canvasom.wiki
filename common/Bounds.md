@@ -35,5 +35,10 @@ class Bounds {
      */
     containsPoint(x: number, y: number): boolean;
 
+    /**
+     * Tells whether the given bounds overlaps this bounds
+     */
+    overlaps(bounds: Bounds): boolean;
+
 }
 ```
