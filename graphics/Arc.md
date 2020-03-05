@@ -7,8 +7,7 @@ interface ArcOptions extends ShapeOptions {
     radius: number;
     anticlockwise?: boolean;
 }
-
-class Arc extends Shape {
+class Arc extends Shape implements Required<ArcOptions> {
 
     static defaults: Partial<ArcOptions>;
 
@@ -25,5 +24,8 @@ class Arc extends Shape {
      */
     anticlockwise: boolean;
 
+    protected _compute(): void;
+
+    path(context: CanvasRenderingContext2D): void;
 }
 ```

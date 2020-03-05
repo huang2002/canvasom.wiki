@@ -9,33 +9,26 @@ interface AnimationUpdateEventData<T extends Node> {
 
 /**
  * Emits on updating animations
- */
-type AnimationUpdateEvent<T extends Node> = Event<AnimationUpdateEventData<T>>;
-
-interface AnimationStopEventData {
+ */type AnimationUpdateEvent<T extends Node> = Event<AnimationUpdateEventData<T>>;
+interface AnimationStopEventData {
     finished: boolean;
 }
 
 /**
  * Emits on animation stopping
- */
-type AnimationStopEvent = Event<AnimationStopEventData>;
-
-interface AnimationState {
+ */type AnimationStopEvent = Event<AnimationStopEventData>;
+interface AnimationState {
     offset: number;
     value: number;
 }
-
-type AnimationStates<T> = {
+type AnimationStates<T> = {
     [K in keyof T]?: AnimationState[];
 };
-
-interface AnimationFrame<T> {
+interface AnimationFrame<T> {
     offset: number;
     states: Partial<T>;
 }
-
-type AnimationOptions<T extends Node, U = T> = EventTargetOptions & Partial<{
+type AnimationOptions<T extends Node, U = T> = EventTargetOptions & Partial<{
     target: T | null;
     states: AnimationStates<U>;
     frames: AnimationFrame<U>[];
@@ -43,8 +36,7 @@ type AnimationOptions<T extends Node, U = T> = EventTargetOptions & Partial<{
     delay: number;
     timing: TimingFunction;
 }>;
-
-class Animation<T extends Node> extends EventTarget {
+class Animation<T extends Node> extends EventTarget implements Required<AnimationOptions<T>> {
 
     static defaults: AnimationOptions<Node>;
 
@@ -81,7 +73,8 @@ class Animation<T extends Node> extends EventTarget {
     /**
      * Computed state map
      */
-    states: AnimationStates<T>;
+    set states(states: AnimationStates<T>);
+    get states(): AnimationStates<T>;
 
     /**
      * A utility setter that enables you to
@@ -91,12 +84,12 @@ class Animation<T extends Node> extends EventTarget {
      * animation.frames = [{
      *     offset: .5,
      *     states: {
-     *         // ...
+     *
      *     }
      * }, {
      *     offset: 1,
      *     states: {
-     *         // ...
+     *
      *     }
      * }];
      * ```
@@ -117,6 +110,5 @@ class Animation<T extends Node> extends EventTarget {
      * (usually used internally)
      */
     update(): void;
-
 }
 ```

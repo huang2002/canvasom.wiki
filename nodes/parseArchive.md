@@ -9,6 +9,5 @@ interface NodeArchive {
 
 /**
  * Parse the node archive and get the node
- */
-function parseArchive(archive: NodeArchive): Node;
+ */const parseArchive: (archive: NodeArchive) => Node;
 ```

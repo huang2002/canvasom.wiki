@@ -7,13 +7,10 @@ class Bounds {
     right: number;
     bottom: number;
     left: number;
-    width: number;
-    height: number;
-
-    /**
-     * Reset the bounds at the given position
-     */
-    init(x: number, y: number): void;
+    get width(): number;
+    set width(width: number);
+    get height(): number;
+    set height(height: number);
 
     /**
      * Move the bounds by (dx, dy)
@@ -39,6 +36,5 @@ class Bounds {
      * Tells whether the given bounds overlaps this bounds
      */
     overlaps(bounds: Bounds): boolean;
-
 }
 ```

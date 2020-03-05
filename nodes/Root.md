@@ -2,27 +2,23 @@
 
 ```ts
 interface PointerEventData {
-
     /**
      * The pointer id
      * (native touch identifier for touch-caused
      * events and -1 for mouse-caused events)
      */
     id: number;
-
     /**
      * The position where this event happened
      * (in canvas coordinates where the node is)
      */
     x: number;
     y: number;
-
     /**
      * The timestamp when the event happened
      * (equals the `timeStamp` property of corresponding native event)
      */
     timeStamp: number;
-
 }
 
 /**
@@ -44,11 +40,8 @@ interface PointerEventData {
  *     console.log('pointerdown', event);
  * });
  * ```
- */
-type PointerEvent = Event<PointerEventData>;
-
-interface WheelEventData extends PointerEventData {
-
+ */type PointerEvent = Event<PointerEventData>;
+interface WheelEventData extends PointerEventData {
     /**
      * All these properties are equal to their
      * counterparts on corresponding native event
@@ -57,15 +50,12 @@ interface WheelEventData extends PointerEventData {
     deltaY: number;
     deltaZ: number;
     deltaMode: number;
-
 }
 
 /**
  * A wrapper for native wheel events
- */
-type WheelEvent = Event<WheelEventData>;
-
-type RootOptions = NodeOptions & Partial<{
+ */type WheelEvent = Event<WheelEventData>;
+type RootOptions = NodeOptions & Partial<{
     canvas: HTMLCanvasElement;
     width: number;
     height: number;
@@ -73,8 +63,7 @@ type RootOptions = NodeOptions & Partial<{
     sizingDelay: number;
     margin: number;
 }>;
-
-class Root extends Node {
+class Root extends Node implements Required<RootOptions> {
 
     static defaults: RootOptions;
 
@@ -105,16 +94,16 @@ class Root extends Node {
     readonly sizingDelay: number;
 
     /**
+     * The resize listener used internally
+     */
+    readonly resize: () => void;
+
+    /**
      * A `pointerdown` event record (id -> event)
      * (after a `pointerup` event happens, its
      * corresponding `pointerdown` event will be deleted)
      */
     readonly pointerInit: Map<number, PointerEvent>;
-
-    /**
-     * The resize listener used internally
-     */
-    resize(): void;
 
     /**
      * The design size of the canvas
@@ -136,6 +125,11 @@ class Root extends Node {
      */
     margin: number;
 
+    containsPoint(x: number, y: number): boolean;
+
+    protected _compute(): void;
+    protected _render(context: CanvasRenderingContext2D): void;
+
     /**
      * Compose the content of the root synchronously
      * (this method will be invoked asynchronously and
@@ -156,6 +150,5 @@ class Root extends Node {
      */
     attachListeners(): void;
     detachListeners(): void;
-
 }
 ```

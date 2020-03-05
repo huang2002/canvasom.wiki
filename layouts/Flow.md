@@ -2,12 +2,14 @@
 
 ```ts
 type FlowDirection = 'x' | 'y';
-
-type FlowOptions = NodeOptions & Partial<{
+type FlowOptions = NodeOptions & Partial<{
     direction: FlowDirection;
 }>;
 
-class Flow extends Node {
+/**
+ * A type of container whose child nodes
+ * are placed one by one
+ */class Flow extends Node implements Required<FlowOptions> {
 
     static defaults: FlowOptions;
 
@@ -21,5 +23,11 @@ class Flow extends Node {
      */
     direction: FlowDirection;
 
+    protected _flexible: boolean;
+
+    containsPoint(x: number, y: number): boolean;
+
+    protected _align(): void;
+    protected _render(context: CanvasRenderingContext2D): void;
 }
 ```

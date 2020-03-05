@@ -6,8 +6,7 @@ type TimingFunction = (x: number) => number;
 /**
  * The namespace of built-in timing functions
  * and timing function factories
- */
-namespace Timing {
+ */namespace Timing {
 
     const linear: TimingFunction;
 
@@ -21,7 +20,6 @@ namespace Timing {
     const easeOut: TimingFunction;
     const easeInOut: TimingFunction;
 
-    function steps(stepCount: number, start?: boolean): TimingFunction;
-
+    const steps: (stepCount: number, start?: boolean | undefined) => TimingFunction;
 }
 ```

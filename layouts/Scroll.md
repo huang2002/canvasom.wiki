@@ -8,10 +8,8 @@ interface ScrollEventData {
 
 /**
  * Emits on the scroll view that is scrolling
- */
-type ScrollEvent = Event<ScrollEventData>;
-
-interface ScrollOptions extends NodeOptions {
+ */type ScrollEvent = Event<ScrollEventData>;
+interface ScrollOptions extends NodeOptions {
     horizontal?: boolean;
     vertical?: boolean;
     width: number;
@@ -25,8 +23,7 @@ interface ScrollOptions extends NodeOptions {
 
 /**
  * The class of scroll view containers
- */
-class Scroll extends Node {
+ */class Scroll extends Node implements Required<ScrollOptions> {
 
     static defaults: Partial<ScrollOptions>;
 
@@ -69,8 +66,15 @@ class Scroll extends Node {
     lineScale: number;
     pageScale: number;
 
+    protected _flexible: boolean;
+
+    protected _compute(): void;
+
+    containsPoint(x: number, y: number): boolean;
+
+    protected _render(context: CanvasRenderingContext2D): void;
+
     scrollBy(deltaX: number, deltaY: number): void;
     scrollTo(x: number, y: number): void;
-
 }
 ```

@@ -5,10 +5,15 @@ type ShapeOptions = NodeOptions & Partial<{
     closePath: boolean;
     clipPath: boolean;
 }>;
-
-abstract class Shape extends Node implements Required<ShapeOptions> {
+declare abstract class Shape extends Node implements Required<ShapeOptions> {
 
     static defaults: ShapeOptions;
+
+    /**
+     * Internal canvas
+     */
+    static readonly _canvas: HTMLCanvasElement;
+    static readonly _context: CanvasRenderingContext2D;
 
     constructor(options?: Readonly<ShapeOptions>);
 
@@ -31,5 +36,8 @@ abstract class Shape extends Node implements Required<ShapeOptions> {
      */
     abstract path(context: CanvasRenderingContext2D): void;
 
+    containsPoint(x: number, y: number): boolean;
+
+    protected _render(context: CanvasRenderingContext2D): void;
 }
 ```

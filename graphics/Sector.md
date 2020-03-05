@@ -7,8 +7,7 @@ interface SectorOptions extends ShapeOptions {
     radius: number;
     anticlockwise?: boolean;
 }
-
-class Sector extends Shape {
+class Sector extends Shape implements Required<SectorOptions> {
 
     static defaults: Partial<SectorOptions>;
 
@@ -25,5 +24,8 @@ class Sector extends Shape {
      */
     anticlockwise: boolean;
 
+    protected _compute(): void;
+
+    path(context: CanvasRenderingContext2D): void;
 }
 ```

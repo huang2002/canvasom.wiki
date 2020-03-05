@@ -7,8 +7,7 @@ interface TextOptions extends NodeOptions {
     height?: number;
     maxWidth?: number;
 }
-
-class Text extends Node {
+class Text extends Node implements Required<TextOptions> {
 
     static defaults: Partial<TextOptions>;
 
@@ -36,5 +35,9 @@ class Text extends Node {
      */
     maxWidth: number;
 
+    protected _flexible: boolean;
+
+    protected _compute(): void;
+    protected _render(context: CanvasRenderingContext2D): void;
 }
 ```

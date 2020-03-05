@@ -6,8 +6,7 @@ interface RectOptions extends ShapeOptions {
     height: number;
     radius?: number;
 }
-
-class Rect extends Shape {
+class Rect extends Shape implements Required<RectOptions> {
 
     static defaults: Partial<RectOptions>;
 
@@ -24,5 +23,8 @@ class Rect extends Shape {
      */
     radius: number;
 
+    protected _compute(): void;
+
+    path(context: CanvasRenderingContext2D): void;
 }
 ```

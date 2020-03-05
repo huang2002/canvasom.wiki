@@ -1,19 +1,21 @@
 # Schedule
 
 ```ts
-namespace Schedule {
+type ScheduleCallback = () => void;
+namespace Schedule {
 
     /**
      * Mark a node as expired (usually used internally)
      */
-    function mark(node: Node): void;
-
+    const mark: (node: Node) => void;
     /**
      * Unmark an node and its child nodes
      * (you can use this to cancel the updating of
      * a node and its child nodes for some purpose)
      */
-    function unmark(node: Node): void;
+    const unmark: (node: Node) => void;
+
+    type NextTick = ((callback: ScheduleCallback) => void) | (() => Promise<void>);
 
     /**
      * Register a callback that will be invoked when
@@ -21,20 +23,18 @@ namespace Schedule {
      * that will be resolved at that time
      * (after all updates are finished)
      */
-    function nextTick(callback: () => void): void;
-    function nextTick(): Promise<void>;
+    const nextTick: NextTick;
 
     /**
      * Register an animation
      * (animations are automatically registered in `animation.start`)
      */
-    function registerAnimation(animation: Animation<any>): void;
+    const registerAnimation: (animation: Animation<any>) => void;
 
     /**
      * Remove an animation
      * (animations are automatically removed when stopped)
      */
-    function removeAnimation(animation: Animation<any>): void;
-
+    const removeAnimation: (animation: Animation<any>) => void;
 }
 ```

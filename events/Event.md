@@ -7,12 +7,10 @@ interface EventOptions<T> {
     target?: EventTarget | null;
     data: Readonly<T>;
 }
-
-class Event<T> {
+class Event<T> {
+    readonly type: string;
 
     constructor(type: string, options?: EventOptions<T>);
-
-    readonly type: string;
 
     /**
      * Whether the default action can be canceled
@@ -23,7 +21,6 @@ class Event<T> {
      * Whether the event bubbles
      */
     readonly bubbles: boolean;
-
     readonly target: EventTarget | null;
 
     readonly data: Readonly<T>;
@@ -47,6 +44,5 @@ class Event<T> {
      * Stop the propagation of the event
      */
     stopPropagation(): void;
-
 }
 ```

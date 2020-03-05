@@ -2,19 +2,20 @@
 
 ```ts
 type Listener = (event: Event<any>) => void;
-
-interface ListenerDeclaration {
+interface ListenerRecord {
+    listener: Listener;
+    once: boolean;
+}
+interface ListenerDeclaration {
     [type: string]: Listener | {
         listener: Listener;
         once: boolean;
     };
 }
-
-type EventTargetOptions = Partial<{
+type EventTargetOptions = Partial<{
     listeners: ListenerDeclaration;
 }>;
-
-class EventTarget {
+class EventTarget {
 
     /**
      * The parent target
@@ -29,11 +30,11 @@ class EventTarget {
      * ```js
      * eventTarget.listeners = {
      *     pointerup: (event) => {
-     *         // ...
+     *
      *     },
      *     pointermove: {
      *         listener: (event) => {
-     *             // ...
+     *
      *         },
      *         once: true
      *     }
@@ -60,6 +61,5 @@ class EventTarget {
      * @returns event.defaultPrevented
      */
     dispatchEvent(event: Event<unknown>): boolean;
-
 }
 ```

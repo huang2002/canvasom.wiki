@@ -17,8 +17,7 @@ type NodeConstructor<T extends Node, U> = new (options: U) => T;
  * - 'scroll' -> Scroll
  * - 'center' -> Center
  * - 'flow' -> Flow
- */
-const registry: Map<string, NodeConstructor<any, any>>;
+ */const registry: Map<string, NodeConstructor<any, any>>;
 
 /**
  * Create a node of the given type
@@ -36,10 +35,5 @@ const registry: Map<string, NodeConstructor<any, any>>;
  *     })
  * ]);
  * ```
- */
-function create<T extends Node, U>(
-    type: string | NodeConstructor<T, U>,
-    options: U,
-    childNodes?: Node[]
-): T;
+ */const create: <T extends Node, U>(type: string | NodeConstructor<T, U>, options: U, childNodes?: Node[] | undefined) => T;
 ```

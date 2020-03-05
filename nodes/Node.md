@@ -1,7 +1,7 @@
 # Node
 
 ```ts
-type NodeOptions = Partial<{
+type NodeOptions = EventTargetOptions & Partial<{
     id: string;
     classNames: string[];
     visible: boolean;
@@ -16,8 +16,7 @@ type NodeOptions = Partial<{
  * The base class of nodes that is extended and implemented
  * by many other classes to provide various node types
  * (you can also extend and implement yours if really needed)
- */
-abstract class Node extends EventTarget {
+ */declare abstract class Node extends EventTarget implements Required<NodeOptions> {
 
     static defaults: NodeOptions;
 
@@ -44,7 +43,7 @@ abstract class Node extends EventTarget {
     /**
      * The child nodes of the node
      */
-    readonly childNodes: readonly Node[];
+    readonly childNodes: Node[];
 
     /**
      * The computed bounds of the node
@@ -93,7 +92,8 @@ abstract class Node extends EventTarget {
 
     /**
      * The offset of the node
-     * (this will affect the positions of child nodes)
+     * (this will affect the layout and
+     * the positions of child nodes)
      */
     x: number;
     y: number;
@@ -105,16 +105,19 @@ abstract class Node extends EventTarget {
      */
     style: Partial<CanvasStyle>;
 
+    protected _parent: Node | null;
+    protected _flexible: boolean;
+
     /**
      * The parent node of this node
      */
-    readonly parentNode: Node | null;
+    get parentNode(): Node | null;
 
     /**
      * Tells whether the given node is a child of
      * this node or equals this node
      */
-    contains(node: Node): boolean;
+    contains(node: Node | null): boolean;
 
     /**
      * Child node manipulating methods
@@ -151,11 +154,11 @@ abstract class Node extends EventTarget {
      * synchronously if needed; an example is given below)
      * @example
      * ```js
-     * // use `update/updateStyle` instead unless you have to
      *
-     * setPropertiesDirectly(node); // set some properties directly
-     * node.compute(); // compute the states synchronously
-     * COM.Schedule.unmark(node); // unmark the node to avoid extra compution
+     *
+     * setPropertiesDirectly(node);
+     * node.compute();
+     * COM.Schedule.unmark(node);
      * ```
      */
     compute(): void;
@@ -202,6 +205,5 @@ abstract class Node extends EventTarget {
      * (the animation will be started immediately)
      */
     animate(options: AnimationOptions<this, ThisType<this>>): Animation<this>;
-
 }
 ```

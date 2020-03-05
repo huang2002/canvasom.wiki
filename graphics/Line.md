@@ -6,8 +6,7 @@ interface LineOptions extends ShapeOptions {
     deltaY: number;
     cross?: boolean;
 }
-
-class Line extends Shape {
+class Line extends Shape implements Required<LineOptions> {
 
     static defaults: Partial<LineOptions>;
 
@@ -28,5 +27,8 @@ class Line extends Shape {
     deltaY: number;
     cross: boolean;
 
+    protected _compute(): void;
+
+    path(context: CanvasRenderingContext2D): void;
 }
 ```
