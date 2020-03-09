@@ -60,14 +60,23 @@ interface AnimationUpdateEventData<T extends Node> {
     /**
      * The animation target
      * (the animation won't work without a target)
+     * @default null
      */
     target: T | null;
 
     /**
-     * Animation parameters
+     * @default 1000
      */
     duration: number;
+
+    /**
+     * @default 0
+     */
     delay: number;
+
+    /**
+     * @default Timing.linear
+     */
     timing: TimingFunction;
 
     /**
