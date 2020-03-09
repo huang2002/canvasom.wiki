@@ -8,9 +8,10 @@ interface EventOptions<T> {
     data: Readonly<T>;
 }
 class Event<T> {
-    readonly type: string;
 
     constructor(type: string, options?: EventOptions<T>);
+
+    readonly type: string;
 
     /**
      * Whether the default action can be canceled
@@ -23,6 +24,7 @@ interface EventOptions<T> {
      * @default false
      */
     readonly bubbles: boolean;
+
     readonly target: EventTarget | null;
 
     readonly data: Readonly<T>;
