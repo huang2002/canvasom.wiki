@@ -7,7 +7,7 @@
  * the data equal those of original pointer events;
  * 'dragStart' and 'drag' events are cancelable)
  */type DragEvent = Event<PointerEventData>;
-type DraggableOptions = Partial<{
+type DraggableOptions = EventTargetOptions & Partial<{
     active: boolean;
     target: Node | null;
     control: Node | null;
