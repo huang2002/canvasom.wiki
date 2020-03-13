@@ -106,6 +106,10 @@ type NodeOptions = EventTargetOptions & Partial<{
     style: Partial<CanvasStyle>;
 
     protected _parent: Node | null;
+
+    /**
+     * Whether the bounds should contain the child nodes'
+     */
     protected _flexible: boolean;
 
     /**
