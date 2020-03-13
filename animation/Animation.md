@@ -8,14 +8,14 @@ interface AnimationUpdateEventData<T extends Node> {
 }
 
 /**
- * Emits on updating animations
+ * Emits on updating animations (event type: 'update')
  */type AnimationUpdateEvent<T extends Node> = Event<AnimationUpdateEventData<T>>;
 interface AnimationStopEventData {
     finished: boolean;
 }
 
 /**
- * Emits on animation stopping
+ * Emits on animation stopping (event type: 'stop')
  */type AnimationStopEvent = Event<AnimationStopEventData>;
 interface AnimationState {
     offset: number;

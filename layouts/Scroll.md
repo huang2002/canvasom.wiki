@@ -8,6 +8,7 @@ interface ScrollEventData {
 
 /**
  * Emits on the scroll view that is scrolling
+ * (event type: 'scroll')
  */type ScrollEvent = Event<ScrollEventData>;
 interface ScrollOptions extends NodeOptions {
     horizontal?: boolean;
