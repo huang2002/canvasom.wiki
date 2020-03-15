@@ -70,9 +70,9 @@ namespace Utils {
     const clamp: (value: number, min: number, max: number) => number;
 
     /**
-     * Get all the roots of the given node
+     * Get the path from the given node to its root
      */
-    const getRoots: (node: Node) => Root[];
+    const getPath: (node: Node) => Node[];
 
     /**
      * Render the nodes with the given context
@@ -97,5 +97,9 @@ namespace Utils {
      * ```
      */
     const debounce: <T extends unknown[]>(fn: (...args: T) => any, delay: number, thisArg?: unknown) => (...args: T) => void;
+    /**
+     * Render the bounds of the nodes
+     */
+    const renderBounds: (nodes: Node[], context: CanvasRenderingContext2D, style?: Partial<CanvasStyle> | undefined) => void;
 }
 ```

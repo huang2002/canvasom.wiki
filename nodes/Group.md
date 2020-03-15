@@ -7,8 +7,9 @@
  */class Group extends Node {
 
     readonly tag = "group";
-    penetrable: boolean;
     protected _flexible: boolean;
+
+    containsPoint(x: number, y: number): boolean;
 
     protected _render(context: CanvasRenderingContext2D): void;
 }

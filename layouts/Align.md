@@ -47,7 +47,7 @@ type AlignPositionX = 'left' | 'center' | 'right';
 
     containsPoint(x: number, y: number): boolean;
 
-    protected _align(): void;
+    align(): void;
     protected _render(context: CanvasRenderingContext2D): void;
 }
 ```

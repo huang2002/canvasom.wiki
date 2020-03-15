@@ -141,31 +141,23 @@ type NodeOptions = EventTargetOptions & Partial<{
     /**
      * A computing hook
      * (you can refer to the source code of
-     * implementions if you need to override this)
+     * implementions if you need to implement this)
      */
     protected _compute?(): void;
 
     /**
      * A layout hook
      * (you can refer to the source code of
-     * implementions if you need to override this)
+     * implementions if you need to implement this)
      */
-    protected _align?(): void;
+    align?(): void;
 
     /**
-     * Used internally to compute node states
-     * (you can invoke this to compute node states
-     * synchronously if needed; an example is given below)
-     * @example
-     * ```js
-     *
-     *
-     * setPropertiesDirectly(node);
-     * node.compute();
-     * COM.Schedule.unmark(node);
-     * ```
+     * Internal methods used to update nodes
      */
+    locate(): void;
     compute(): void;
+    adjustLayout(): void;
 
     /**
      * Tells whether the node contains the point at the given position

@@ -27,7 +27,7 @@ type FlowDirection = 'x' | 'y';
 
     containsPoint(x: number, y: number): boolean;
 
-    protected _align(): void;
+    align(): void;
     protected _render(context: CanvasRenderingContext2D): void;
 }
 ```
