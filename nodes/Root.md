@@ -62,7 +62,6 @@ interface PointerEventData {
     sizing: SizingStrategy | null;
     sizingDelay: number;
     margin: number;
-    boundsStyle: Partial<CanvasStyle> | null;
 }>;
 class Root extends Node implements Required<RootOptions> {
 
@@ -125,12 +124,6 @@ interface PointerEventData {
      * The margin of the canvas (used by sizing strategy)
      */
     margin: number;
-
-    /**
-     * When set, render the bounds of all descendant nodes
-     * (useful for debugging)
-     */
-    boundsStyle: Partial<CanvasStyle> | null;
 
     containsPoint(x: number, y: number): boolean;
 

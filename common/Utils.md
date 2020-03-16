@@ -97,9 +97,5 @@ namespace Utils {
      * ```
      */
     const debounce: <T extends unknown[]>(fn: (...args: T) => any, delay: number, thisArg?: unknown) => (...args: T) => void;
-    /**
-     * Render the bounds of the nodes
-     */
-    const renderBounds: (nodes: Node[], context: CanvasRenderingContext2D, style?: Partial<CanvasStyle> | undefined) => void;
 }
 ```

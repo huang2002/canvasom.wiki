@@ -77,6 +77,32 @@
      * @default window.devicePixelRatio
      */
     ratio: number;
+    /**
+     * When this is set, the bounds of the node will be rendered
+     * (useful for debugging)
+     * @default null
+     */
+    boundsStyle: null | string | CanvasGradient | CanvasPattern;
+    /**
+     * @default 1
+     */
+    boundsWidth: number;
+    /**
+     * @default 'miter'
+     */
+    boundsJoin: CanvasLineJoin;
+    /**
+     * @default 0
+     */
+    boundsDashOffset: number;
+    /**
+     * @default null
+     */
+    boundsDash: null | number[];
+    /**
+     * @default 1
+     */
+    boundsOpacity: number;
 }namespace Style {
     /**
      * The defaults of canvas styles (mutable)
@@ -84,8 +110,13 @@
     const defaults: CanvasStyle;
     /**
      * Apply the style to the canvas context
+     * (bounds styles are ignored; use `Style.applyBounds` if needed)
      */
     const apply: (context: CanvasRenderingContext2D, style: CanvasStyle) => void;
+    /**
+     * Apply bounds style to the canvas context
+     */
+    const applyBounds: (context: CanvasRenderingContext2D, style: CanvasStyle) => void;
     /**
      * Compute the style properties from the child's and its parent's styles
      */
