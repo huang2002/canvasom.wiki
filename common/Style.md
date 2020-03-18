@@ -73,6 +73,10 @@
      */
     opacity: number;
     /**
+     * @default 'source-over'
+     */
+    compositeOperation: string;
+    /**
      * The canvas pixel ratio
      * @default window.devicePixelRatio
      */
