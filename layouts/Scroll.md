@@ -7,6 +7,14 @@ interface ScrollEventData {
 }
 
 /**
+ * The mode that tells how to interact with the scroll view
+ * - 'wheel' - using `wheel` events
+ * - 'drag' - using pointer events
+ * - 'both' - both `wheel` events and pointer events
+ * @default 'both'
+ */type ScrollMode = 'wheel' | 'drag' | 'both';
+
+/**
  * Emits on the scroll view that is scrolling
  * (event type: 'scroll')
  */type ScrollEvent = Event<ScrollEventData>;
@@ -17,6 +25,7 @@ interface ScrollEventData {
     height: number;
     offsetWidth?: number;
     offsetHeight?: number;
+    scrollMode?: ScrollMode;
     pixelScale?: number;
     lineScale?: number;
     pageScale?: number;
@@ -58,6 +67,11 @@ interface ScrollEventData {
      */
     offsetWidth: number;
     offsetHeight: number;
+
+    /**
+     * The scroll mode (see type definition above)
+     */
+    scrollMode: ScrollMode;
 
     /**
      * The scrolling scale of different scrolling modes
