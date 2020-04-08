@@ -25,7 +25,7 @@ interface ScrollEventData {
     height: number;
     offsetWidth?: number;
     offsetHeight?: number;
-    scrollMode?: ScrollMode;
+    mode?: ScrollMode;
     pixelScale?: number;
     lineScale?: number;
     pageScale?: number;
@@ -71,7 +71,7 @@ interface ScrollEventData {
     /**
      * The scroll mode (see type definition above)
      */
-    scrollMode: ScrollMode;
+    mode: ScrollMode;
 
     /**
      * The scrolling scale of different scrolling modes
