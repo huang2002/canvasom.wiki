@@ -18,6 +18,7 @@
 - [graphics/Text](Text)
 - [layouts/Align](Align)
 - [layouts/Flow](Flow)
+- [layouts/Grid](Grid)
 - [layouts/Scroll](Scroll)
 - [nodes/create](create)
 - [nodes/detectTarget](detectTarget)
