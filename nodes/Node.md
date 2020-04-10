@@ -52,6 +52,12 @@ type NodeOptions = EventTargetOptions & Partial<{
     readonly bounds: Bounds;
 
     /**
+     * The computed style properties
+     * (use this in your rendering instead of using `style`)
+     */
+    readonly computedStyle: Readonly<CanvasStyle>;
+
+    /**
      * The computed left/top position of the node
      * (differs from `bounds.left/top`; These two
      * properties are computed automatically and
@@ -59,14 +65,8 @@ type NodeOptions = EventTargetOptions & Partial<{
      * use these two as the reference point of your
      * rendering instead of `bounds.left/top`)
      */
-    readonly left: number;
-    readonly top: number;
-
-    /**
-     * The computed style properties
-     * (use this in your rendering instead of using `style`)
-     */
-    readonly computedStyle: Readonly<CanvasStyle>;
+    left: number;
+    top: number;
 
     /**
      * Whether the node is visible
