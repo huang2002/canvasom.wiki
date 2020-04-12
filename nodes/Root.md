@@ -19,13 +19,23 @@ interface PointerEventData {
      * (equals the `timeStamp` property of corresponding native event)
      */
     timeStamp: number;
+    /**
+     * Whether the pointer hits the target
+     * (unlike that in DOM, the same series of pointer events(`pointerdown`,
+     * `pointermove`, `pointerup`) always share the same target, which is
+     * the one of `pointerdown` event, so that some interaction can be
+     * easier to handle, but when you need to find out whether the pointer
+     * is still in the same node, you have to check this property)
+     */
+    hit: boolean;
 }
 
 /**
  * Pointer events are emitted on nodes which are supposed to
  * interact with the pointer(mouse/touch), like those in DOM.
  * (You must set `interactive` properties to true on a node and
- * all its parent nodes to let it receive related pointer events)
+ * all its parent nodes to let it receive related pointer events;
+ * the `target` of pointer events should always exists)
  *
  * Currently supported types of pointer events:
  * - pointerdown

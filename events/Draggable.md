@@ -11,7 +11,6 @@
     active: boolean;
     target: Node | null;
     control: Node | null;
-    root: Node | null;
 }>;
 class Draggable extends EventTarget implements Required<DraggableOptions> {
 
@@ -20,17 +19,10 @@
     constructor(options?: Readonly<DraggableOptions>);
 
     /**
-     * The control node to which `pointerdown` listeners are attached
+     * The control node to which pointer event listeners are attached
      * @default target
      */
     readonly control: Node | null;
-
-    /**
-     * The root node to which `pointermove`
-     * and `pointerup` listeners are attached
-     * @default control
-     */
-    readonly root: Node | null;
 
     /**
      * The target node to which dragging applies
@@ -66,6 +58,6 @@
     /**
      * Set the dragging control
      */
-    reset(control: Node | null, root: Node | null): void;
+    setControl(control: Node | null): void;
 }
 ```
