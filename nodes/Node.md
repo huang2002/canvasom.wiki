@@ -169,6 +169,11 @@ type NodeOptions = EventTargetOptions & Partial<{
     containsPoint?(x: number, y: number): boolean;
 
     /**
+     * Tells whether the bounds of the nodes overlap
+     */
+    overlaps(node: Node): boolean;
+
+    /**
      * A rendering hook that extended classes must implement
      * (when implementing your own node type, remember that
      * `this.left/top` is the right start point; you can refer
