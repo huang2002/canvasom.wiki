@@ -30,11 +30,11 @@ type Listener = (event: Event<any>) => void;
      * ```js
      * eventTarget.listeners = {
      *     pointerup: (event) => {
-     *
+     *         // ...
      *     },
      *     pointermove: {
      *         listener: (event) => {
-     *
+     *             // ...
      *         },
      *         once: true
      *     }

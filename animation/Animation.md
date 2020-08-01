@@ -93,12 +93,12 @@ interface AnimationUpdateEventData<T extends Node> {
      * animation.frames = [{
      *     offset: .5,
      *     states: {
-     *
+     *         // ...
      *     }
      * }, {
      *     offset: 1,
      *     states: {
-     *
+     *         // ...
      *     }
      * }];
      * ```

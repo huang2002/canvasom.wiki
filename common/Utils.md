@@ -62,9 +62,9 @@ namespace Utils {
      * @returns value < min ? min : (value > max ? max : value)
      * @example
      * ```js
-     * COM.Utils.clamp(6, 0, 10);
-     * COM.Utils.clamp(-6, 0, 10);
-     * COM.Utils.clamp(66, 0, 10);
+     * COM.Utils.clamp(6, 0, 10); // 6
+     * COM.Utils.clamp(-6, 0, 10); // 0
+     * COM.Utils.clamp(66, 0, 10); // 10
      * ```
      */
     const clamp: (value: number, min: number, max: number) => number;
@@ -93,7 +93,7 @@ namespace Utils {
      * f(1);
      * f(2);
      *
-     *
+     * // 1s later in console: 2
      * ```
      */
     const debounce: <T extends unknown[]>(fn: (...args: T) => any, delay: number, thisArg?: unknown) => (...args: T) => void;
