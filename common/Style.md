@@ -2,8 +2,9 @@
 
 ```ts
 /**
- * The interface of canvas style properties
- */interface CanvasStyle {
+ * The type of canvas style properties.
+ */
+interface CanvasStyle {
     /**
      * @default null
      */
@@ -77,12 +78,12 @@
      */
     compositeOperation: string;
     /**
-     * The canvas pixel ratio
+     * Pixel ratio
      * @default window.devicePixelRatio
      */
     ratio: number;
     /**
-     * When this is set, the bounds of the node will be rendered
+     * When this is set, the bounds of the node will be rendered.
      * (useful for debugging)
      * @default null
      */
@@ -104,25 +105,42 @@
      */
     boundsDash: null | number[];
     /**
-     * @default 1
+     * @default .8
      */
     boundsOpacity: number;
-}namespace Style {
+}
+
+/**
+ * Style-related APIs.
+ */
+namespace Style {
+
     /**
-     * The defaults of canvas styles (mutable)
+     * Defaults of canvas style properties. (mutable)
      */
     const defaults: CanvasStyle;
+
     /**
-     * Apply the style to the canvas context
-     * (bounds styles are ignored; use `Style.applyBounds` if needed)
+     * Apply common style properties to canvas context.
+     * (Use `Style.applyText` to apply text style
+     * and `Style.applyBounds` to apply bounds style.)
      */
-    const apply: (context: CanvasRenderingContext2D, style: CanvasStyle) => void;
+    const applyCommon: (style: CanvasStyle, context: CanvasRenderingContext2D) => void;
+
     /**
-     * Apply bounds style to the canvas context
+     * Apply text style properties to canvas context.
      */
-    const applyBounds: (context: CanvasRenderingContext2D, style: CanvasStyle) => void;
+    const applyText: (style: CanvasStyle, context: CanvasRenderingContext2D) => void;
+
     /**
-     * Compute the style properties from the child's and its parent's styles
+     * Apply bounds style properties to canvas context.
+     */
+    const applyBounds: (style: CanvasStyle, context: CanvasRenderingContext2D) => void;
+
+    /**
+     * Compute child style properties
+     * from child node's `style`
+     * and parent node's `computedStyle`.
      */
     const compute: (output: CanvasStyle, parentStyle: CanvasStyle, childStyle: Partial<CanvasStyle>) => void;
 }

@@ -1,39 +1,58 @@
 # Bounds
 
 ```ts
+/**
+ * The class of node bounds.
+ */
 class Bounds {
 
-    top: number;
-    right: number;
-    bottom: number;
+    /**
+     * The left most of the bounds.
+     */
     left: number;
-    get width(): number;
-    set width(width: number);
-    get height(): number;
-    set height(height: number);
 
     /**
-     * Move the bounds by (dx, dy)
+     * The top most of the bounds.
      */
-    move(dx: number, dy: number): void;
+    top: number;
 
     /**
-     * Move the bounds to (x, y)
+     * The width of the bounds.
      */
-    moveTo(x: number, y: number): void;
+    width: number;
 
     /**
-     * Adjust the bounds to contain the bounds of the given canvas nodes
+     * The height of the bounds.
      */
-    contain(nodes: Node[]): void;
+    height: number;
 
     /**
-     * Tells whether the given position is inside the bounds
+     * Get the right most of the bounds.
+     */
+    get right(): number;
+
+    /**
+     * Set the right most of the bounds.
+     */
+    set right(right: number);
+
+    /**
+     * Get the bottom most of the bounds.
+     */
+    get bottom(): number;
+
+    /**
+     * Set the bottom most of the bounds.
+     */
+    set bottom(bottom: number);
+
+    /**
+     * Returns `true` if the given position is inside the bounds.
      */
     containsPoint(x: number, y: number): boolean;
 
     /**
-     * Tells whether the given bounds overlaps this bounds
+     * Returns `true` the given bounds overlaps this one.
      */
     overlaps(bounds: Bounds): boolean;
 }

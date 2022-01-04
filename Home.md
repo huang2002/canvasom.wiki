@@ -1,16 +1,51 @@
 # Documentation of `canvasom`
 
-## TOC
+> Canvas Object Model.
 
-- [Usage](#usage)
-- [Environment Requirements](#environment-requirements)
-- [Getting Started](#getting-started)
+## Introduction
+
+`canvasom` is a front-end library
+that provides DOM-like APIs to create canvas object models:
+
+```js
+const renderer = new COM.Renderer({
+    canvas: document.getElementById('canvas'),
+    width: window.innerWidth,
+    height: window.innerHeight,
+});
+
+const root = new COM.CanvasRoot({ renderer });
+
+root.appendChild(
+    COM.create(COM.AlignNode, {
+        boundsWidth: root.width,
+        boundsHeight: root.height,
+        alignX: 'center',
+        alignY: 'center',
+    }, [
+        COM.create(COM.TextNode, {
+            content: 'hello world',
+            style: {
+                fillStyle: '#000',
+                textAlign: 'center',
+                textBaseline: 'middle',
+            },
+        }),
+    ])
+);
+
+root.updateAndRender();
+```
+
+## API Reference
+
+Read the API reference [here](API).
 
 ## Usage
 
-### Via npm
+### Via NPM
 
-To use `canvasom` as a dependency, execute the following command in your project folder
+To use `canvasom` as a dependency, install it by executing:
 
 ```bash
 npm install canvasom
@@ -19,43 +54,24 @@ npm install canvasom
 and import the APIs like this:
 
 ```js
-import { Root } from "canvasom";
+import { CanvasRoot } from "canvasom";
 
-const root = new Root();
+const root = new CanvasRoot();
 ```
 
 ### Via CDN
 
-Or, you can just include one of the following script tag in your HTML file
+Alternatively, load it via CDN:
 
 ```html
 <!-- via jsdelivr -->
-<script type="text/javascript" crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/canvasom@latest/dist/canvasom.umd.min.js"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/canvasom@<version here>/dist/canvasom.umd.min.js"></script>
 <!-- via unpkg -->
-<script type="text/javascript" crossorigin="anonymous" src="https://unpkg.com/canvasom@latest/dist/canvasom.umd.min.js"></script>
+<script type="text/javascript" crossorigin="anonymous" src="https://unpkg.com/canvasom@<version here>/dist/canvasom.umd.min.js"></script>
 ```
 
-and access the APIs via the `COM` global like this:
+and access the APIs via the global namespace `COM`:
 
 ```js
-const root = new COM.Root();
+const root = new COM.CanvasRoot();
 ```
-
-> Note: remember to replace `latest` in the script tag with the exact version you are using to avoid breaking your code.
-
-## Environment Requirements
-
-`canvasom` depends on some features like `Map` and `requestAnimationFrame`. So, if you want to use `canvasom` in some older environments that don't support them, remember to include a polyfill lib to fix them.
-
-For instance, include [`hpolyfill`](https://github.com/huang2002/hpolyfill) by putting one of the following script tags in your HTML: (It should be put before other script tags.)
-
-```html
-<!-- via jsdelivr: -->
-<script type="text/javascript" crossorigin="anonymous" src="https://cdn.jsdelivr.net/npm/hpolyfill@latest/dist/index.js"></script>
-<!-- or via unpkg: -->
-<script type="text/javascript" crossorigin="anonymous" src="https://unpkg.com/hpolyfill@latest/dist/index.js"></script>
-```
-
-## Getting Started
-
-- [API Reference](API)

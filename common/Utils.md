@@ -1,101 +1,54 @@
 # Utils
 
 ```ts
+/**
+ * Utilities.
+ */
 namespace Utils {
 
-    const Const: {
+    /**
+     * Constants.
+     */
+    namespace Constants {
         /**
-         * Math.PI * 2
+         * `'rgba(0,0,0,0)'`
          */
-        readonly TWO_PI: number;
+        const TRANSPARENT = "rgba(0,0,0,0)";
         /**
-         * Math.PI / 2
+         * `Math.PI`
          */
-        readonly HALF_PI: number;
+        const PI: number;
         /**
-         * Math.PI * 1.5
+         * `Math.PI / 2`
          */
-        readonly THREE_HALVES_PI: number;
+        const HALF_PI: number;
         /**
-         * 'rgba(0,0,0,0)'
+         * `Math.PI / 2 * 3`
          */
-        readonly TRANSPARENT: "rgba(0,0,0,0)";
+        const THREE_HALVES_PI: number;
         /**
-         * Whether it is now in touch mode
-         * (detected using `navigator.maxTouchPoints`
-         * and `navigator.userAgent`)
+         * `Math.PI * 2`
          */
-        readonly IS_TOUCH_MODE: boolean;
+        const TWO_PI: number;
+        /**
+         * Whether the device supports touch events.
+         * (`navigator.maxTouchPoints > 0`)
+         */
+        const SUPPORTS_TOUCH_EVENTS: boolean;
+    }
+
+    /**
+     * Map the given event type to a listener description dict.
+     */
+    type EventListeners<EventType extends Event> = {
+        [Name in EventType['name']]: (EventListener<SelectEvent<EventType, Name>> | ListenerRecord<SelectEvent<EventType, Name>>);
     };
 
     /**
-     * Remove the element at the given index in the array
+     * Emits an event following the given target path.
+     * (From the last one to the first one;
+     * stops if the event is stopped by `event.stop`.)
      */
-    const removeIndex: (array: unknown[], index: number) => void;
-
-    /**
-     * Insert the item at the given index in the array
-     */
-    const insertIndex: <T = unknown>(array: T[], index: number, item: T) => void;
-
-    /**
-     * @returns typeof value === 'undefined' ? defaultValue : value
-     */
-    const pick: <T>(value: T | undefined, defaultValue: T) => T;
-
-    /**
-     * @returns rad / Math.PI * 180
-     */
-    const rad2deg: (rad: number) => number;
-
-    /**
-     * @returns deg / 180 * Math * PI
-     */
-    const deg2rad: (deg: number) => number;
-
-    /**
-     * @returns a + (b - a) * k
-     */
-    const mix: (a: number, b: number, k: number) => number;
-
-    /**
-     * @returns value < min ? min : (value > max ? max : value)
-     * @example
-     * ```js
-     * COM.Utils.clamp(6, 0, 10); // 6
-     * COM.Utils.clamp(-6, 0, 10); // 0
-     * COM.Utils.clamp(66, 0, 10); // 10
-     * ```
-     */
-    const clamp: (value: number, min: number, max: number) => number;
-
-    /**
-     * Get the path from the given node to its root
-     */
-    const getPath: (node: Node) => Node[];
-
-    /**
-     * Render the nodes with the given context
-     */
-    const renderNodes: (nodes: Node[], context: CanvasRenderingContext2D) => void;
-
-    /**
-     * Get a wrapper of the function that invokes it
-     * after the given delay when called. When
-     * several calls are made before the function is
-     * actually invoked, only the last one will take
-     * effect and the timer will be reset.
-     * @example
-     * ```js
-     * const f = COM.Utils.debounce(console.log, 1000);
-     *
-     * f(0);
-     * f(1);
-     * f(2);
-     *
-     * // 1s later in console: 2
-     * ```
-     */
-    const debounce: <T extends unknown[]>(fn: (...args: T) => any, delay: number, thisArg?: unknown) => (...args: T) => void;
+    const bubbleEvent: (event: CanvasNodeEvent, targetPath: CanvasNode[]) => void;
 }
 ```
