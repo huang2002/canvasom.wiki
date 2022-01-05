@@ -237,6 +237,7 @@ class CanvasNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends Ev
      * @default 0
      */
     protected layoutOffsetX: number;
+
     /**
      * The y offset in layout.
      * (This should be set by layout parent nodes.)
