@@ -97,6 +97,11 @@ class CanvasRoot<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends Ca
     protected beforeUpdate(): void;
 
     /**
+     * @override CanvasNode.renderSelf
+     */
+    protected renderSelf(renderer: Renderer): void;
+
+    /**
      * Render the child nodes using `this.renderer`.
      * (This method is bound to the instance automatically.)
      * @override CanvasNode.render
