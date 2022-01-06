@@ -9,7 +9,7 @@ type AlignMode = 'begin' | 'center' | 'end';
 /**
  * Type of options of {@link AlignNode}.
  */
-type AlignNodeOptions<EventType extends CanvasNodeEvent> = (CanvasNodeOptions<EventType> & Partial<{
+type AlignNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Events> & Partial<{
     /**
      * Horizontal align.
      * @default 'begin'
@@ -25,12 +25,12 @@ type AlignNodeOptions<EventType extends CanvasNodeEvent> = (CanvasNodeOptions<Ev
 /**
  * Class of container nodes that align child nodes.
  */
-class AlignNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends CanvasNode<EventType> {
+class AlignNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends CanvasNode<Events> {
 
     /**
      * Constructor of {@link AlignNode}.
      */
-    constructor(options?: AlignNodeOptions<EventType>);
+    constructor(options?: AlignNodeOptions<Events>);
 
     /**
      * Horizontal align.

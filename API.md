@@ -1,7 +1,6 @@
 # API Reference
 
 - [common/Bounds](Bounds)
-- [common/State](State)
 - [common/Style](Style)
 - [common/Utils](Utils)
 - [core/CanvasNode](CanvasNode)

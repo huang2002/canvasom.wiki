@@ -14,5 +14,5 @@ type NodeConstructorParameters<Constructor extends NodeConstructor> = Constructo
 /**
  * Create a node from the given arguments.
  */
-const create: <ConstructorType extends NodeConstructor<any> = NodeConstructor<any>>(constructor: ConstructorType, options?: NodeConstructorParameters<ConstructorType> | null | undefined, childNodes?: CanvasNode<CanvasNodeEvent>[] | undefined) => InstanceType<ConstructorType>;
+const create: <ConstructorType extends NodeConstructor<any> = NodeConstructor<any>>(constructor: ConstructorType, options?: NodeConstructorParameters<ConstructorType> | null | undefined, childNodes?: CanvasNode<CanvasNodeEvents>[] | undefined) => InstanceType<ConstructorType>;
 ```

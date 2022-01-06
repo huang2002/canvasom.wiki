@@ -37,11 +37,13 @@ namespace Utils {
         const SUPPORTS_TOUCH_EVENTS: boolean;
     }
 
+    type ValueType<T extends {}> = T[keyof T];
+
     /**
      * Map the given event type to a listener description dict.
      */
-    type EventListeners<EventType extends Event> = {
-        [Name in EventType['name']]: (EventListener<SelectEvent<EventType, Name>> | ListenerRecord<SelectEvent<EventType, Name>>);
+    type EventListeners<Events extends EventMap> = {
+        [Name in keyof Events]: (EventListener<Events[Name]> | ListenerRecord<Events[Name]>);
     };
 
     /**
@@ -49,6 +51,6 @@ namespace Utils {
      * (From the last one to the first one;
      * stops if the event is stopped by `event.stop`.)
      */
-    const bubbleEvent: (event: CanvasNodeEvent, targetPath: CanvasNode[]) => void;
+    const bubbleEvent: (event: ValueType<CanvasNodeEvents>, targetPath: CanvasNode[]) => void;
 }
 ```

@@ -28,13 +28,29 @@ interface CanvasPointerEventData {
 }
 
 /**
- * Type of pointer events on canvas nodes.
- * - `pointerstart` - Emits when pointer interactions start.
- * - `pointermove` - Emits when pointers move.
- * - `pointerend` - Emits when pointer interactions end.
- * - `click` - Emits when a click interaction is detected.
+ * Emits when pointer interactions start.
  */
-type CanvasPointerEvent = (Event<'pointerstart', CanvasPointerEventData> | Event<'pointermove', CanvasPointerEventData> | Event<'pointerend', CanvasPointerEventData> | Event<'click', CanvasPointerEventData>);
+type CanvasPointerStartEvent = Event<'pointerstart', CanvasPointerEventData>;
+
+/**
+ * Emits when pointers move.
+ */
+type CanvasPointerMoveEvent = Event<'pointermove', CanvasPointerEventData>;
+
+/**
+ * Emits when pointer interactions end.
+ */
+type CanvasPointerEndEvent = Event<'pointerend', CanvasPointerEventData>;
+
+/**
+ * Emits when a click interaction is detected.
+ */
+type CanvasClickEvent = Event<'click', CanvasPointerEventData>;
+
+/**
+ * Type of pointer events on canvas nodes.
+ */
+type CanvasPointerEvent = (CanvasPointerStartEvent | CanvasPointerMoveEvent | CanvasPointerEndEvent | CanvasClickEvent);
 
 /**
  * Type of data of wheel events on canvas nodes.
@@ -64,9 +80,15 @@ type CanvasWheelEventData = CanvasPointerEventData & {
 type CanvasWheelEvent = Event<'wheel', CanvasWheelEventData>;
 
 /**
- * Type of events on canvas nodes.
+ * Type map of events on canvas nodes.
  */
-type CanvasNodeEvent = (CanvasPointerEvent | CanvasWheelEvent);
+type CanvasNodeEvents = {
+    pointerstart: CanvasPointerStartEvent;
+    pointermove: CanvasPointerMoveEvent;
+    pointerend: CanvasPointerEndEvent;
+    click: CanvasClickEvent;
+    wheel: CanvasWheelEvent;
+};
 
 /**
  * Type of position parameters of canvas nodes.
@@ -78,7 +100,7 @@ type CanvasNodePosition = 'relative' | 'absolute';
 /**
  * Type of options of {@link CanvasNode}.
  */
-type CanvasNodeOptions<EventType extends CanvasNodeEvent> = Partial<{
+type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
     /**
      * The x-offset of this node.
      * @default 0
@@ -145,7 +167,7 @@ type CanvasNodeOptions<EventType extends CanvasNodeEvent> = Partial<{
      * });
      * ```
      */
-    listeners: Partial<Utils.EventListeners<EventType>>;
+    listeners: Partial<Utils.EventListeners<Events>>;
 }>;
 /**
  * Class of canvas object nodes.
@@ -153,12 +175,12 @@ type CanvasNodeOptions<EventType extends CanvasNodeEvent> = Partial<{
  * you can also use this type of node
  * as pure containers to group other nodes.)
  */
-class CanvasNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends EventEmitter<EventType> {
+class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends EventEmitter<Events> {
 
     /**
      * Constructor of {@link CanvasNode}.
      */
-    constructor(options?: CanvasNodeOptions<EventType>);
+    constructor(options?: CanvasNodeOptions<Events>);
 
     /**
      * The bounds of this node.
@@ -248,12 +270,12 @@ class CanvasNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends Ev
     /**
      * A reference to the parent node.
      */
-    get parentNode(): CanvasNode<CanvasNodeEvent> | null;
+    get parentNode(): CanvasNode<Events> | null;
 
     /**
      * An array that contains the child nodes.
      */
-    get childNodes(): readonly CanvasNode[];
+    get childNodes(): readonly CanvasNode<Events>[];
 
     /**
      * The absolute x-offset of this node.
@@ -275,39 +297,39 @@ class CanvasNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends Ev
     /**
      * @see CanvasNodeOptions.listeners
      */
-    setListeners(listeners: Partial<Utils.EventListeners<EventType>>): void;
+    setListeners(listeners: Partial<Utils.EventListeners<Events>>): void;
 
     /**
      * Returns `(node === this) ||
      * (node.parentNode && this.containsChild(node.parentNode))`.
      */
-    containsChild(node: CanvasNode): boolean;
+    containsChild(node: CanvasNode<Events>): boolean;
 
     /**
      * Removes a child node.
      */
-    removeChild(node: CanvasNode): void;
+    removeChild(node: CanvasNode<Events>): void;
 
     /**
      * Append a new child node.
      */
-    appendChild(node: CanvasNode): this;
+    appendChild(node: CanvasNode<Events>): this;
 
     /**
      * Replace an old child node with a new one.
      */
-    replaceChild(oldNode: CanvasNode, newNode: CanvasNode): this;
+    replaceChild(oldNode: CanvasNode<Events>, newNode: CanvasNode<Events>): this;
 
     /**
      * Insert a new child node before the reference one.
      */
-    insertBefore(referenceNode: CanvasNode | null, newNode: CanvasNode): this;
+    insertBefore(referenceNode: CanvasNode<Events> | null, newNode: CanvasNode<Events>): this;
 
     /**
      * Emit an event on this node
      * and repeat on child nodes.
      */
-    broadcast(event: EventType): this;
+    broadcast(event: Utils.ValueType<Events>): this;
 
     /**
      * A hook invoked before any other update.

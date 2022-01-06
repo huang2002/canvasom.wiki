@@ -4,7 +4,7 @@
 /**
  * Type of options of {@link RectNode}.
  */
-type RectNodeOptions<EventType extends CanvasNodeEvent> = (ShapeNodeOptions<EventType> & Partial<{
+type RectNodeOptions<Events extends CanvasNodeEvents> = (ShapeNodeOptions<Events> & Partial<{
     /**
      * The width of the rectangle.
      * @default 0
@@ -26,12 +26,12 @@ type RectNodeOptions<EventType extends CanvasNodeEvent> = (ShapeNodeOptions<Even
 /**
  * Class of rectangle nodes.
  */
-class RectNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends ShapeNode<EventType> {
+class RectNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends ShapeNode<Events> {
 
     /**
      * Constructor of {@link RectNode}.
      */
-    constructor(options?: RectNodeOptions<EventType>);
+    constructor(options?: RectNodeOptions<Events>);
 
     /**
      * The width of the rectangle.

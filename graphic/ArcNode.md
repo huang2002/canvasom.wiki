@@ -4,7 +4,7 @@
 /**
  * Type of options of {@link ArcNode}.
  */
-type ArcNodeOptions<EventType extends CanvasNodeEvent> = (ShapeNodeOptions<EventType> & Partial<{
+type ArcNodeOptions<Events extends CanvasNodeEvents> = (ShapeNodeOptions<Events> & Partial<{
     /**
      * The start angle of the arc. (radian)
      * @default 0
@@ -31,12 +31,12 @@ type ArcNodeOptions<EventType extends CanvasNodeEvent> = (ShapeNodeOptions<Event
 /**
  * Class of arc nodes. (or circle nodes)
  */
-class ArcNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends ShapeNode<EventType> {
+class ArcNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends ShapeNode<Events> {
 
     /**
      * Constructor of {@link ArcNode}.
      */
-    constructor(options?: ArcNodeOptions<EventType>);
+    constructor(options?: ArcNodeOptions<Events>);
 
     /**
      * The start angle of the arc. (radian)

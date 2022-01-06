@@ -4,7 +4,7 @@
 /**
  * Type of options of {@link ShapeNode}.
  */
-type ShapeNodeOptions<EventType extends CanvasNodeEvent> = (CanvasNodeOptions<EventType> & Partial<{
+type ShapeNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Events> & Partial<{
     /**
      * Whether to clip the content.
      * @default false
@@ -20,7 +20,7 @@ type ShapeNodeOptions<EventType extends CanvasNodeEvent> = (CanvasNodeOptions<Ev
 /**
  * Class of shape nodes.
  */
-declare abstract class ShapeNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends CanvasNode<EventType> {
+declare abstract class ShapeNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends CanvasNode<Events> {
 
     /**
      * Internal canvas.
@@ -35,7 +35,7 @@ declare abstract class ShapeNode<EventType extends CanvasNodeEvent = CanvasNodeE
     /**
      * Constructor of {@link ShapeNode}.
      */
-    constructor(options?: ShapeNodeOptions<EventType>);
+    constructor(options?: ShapeNodeOptions<Events>);
 
     /**
      * Whether to clip the content to the path.

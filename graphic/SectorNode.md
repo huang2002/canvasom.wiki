@@ -4,7 +4,7 @@
 /**
  * Type of options of {@link SectorNode}.
  */
-type SectorNodeOptions<EventType extends CanvasNodeEvent> = (ShapeNodeOptions<EventType> & Partial<{
+type SectorNodeOptions<Events extends CanvasNodeEvents> = (ShapeNodeOptions<Events> & Partial<{
     /**
      * The start angle of the sector. (radian)
      * @default 0
@@ -31,12 +31,12 @@ type SectorNodeOptions<EventType extends CanvasNodeEvent> = (ShapeNodeOptions<Ev
 /**
  * Class of sector nodes.
  */
-class SectorNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends ShapeNode<EventType> {
+class SectorNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends ShapeNode<Events> {
 
     /**
      * Constructor of {@link SectorNode}.
      */
-    constructor(options?: SectorNodeOptions<EventType>);
+    constructor(options?: SectorNodeOptions<Events>);
 
     /**
      * The start angle of the sector. (radian)

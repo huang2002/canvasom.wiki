@@ -9,7 +9,7 @@ type PointerType = 'mouse' | 'touch';
 /**
  * Type of options of {@link CanvasRoot}.
  */
-type CanvasRootOptions<EventType extends CanvasNodeEvent> = (CanvasNodeOptions<EventType> & Partial<{
+type CanvasRootOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Events> & Partial<{
     /**
      * Renderer instance to use.
      * (If this is omitted, one will be created internally.)
@@ -38,7 +38,7 @@ type CanvasRootOptions<EventType extends CanvasNodeEvent> = (CanvasNodeOptions<E
 /**
  * Class of canvas-object-model roots.
  */
-class CanvasRoot<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends CanvasNode<EventType> {
+class CanvasRoot<Events extends CanvasNodeEvents = CanvasNodeEvents> extends CanvasNode<Events> {
 
     /**
      * The id used for mouses.
@@ -48,7 +48,7 @@ class CanvasRoot<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends Ca
     /**
      * Constructor of {@link CanvasRoot}.
      */
-    constructor(options?: CanvasRootOptions<EventType>);
+    constructor(options?: CanvasRootOptions<Events>);
 
     /**
      * The renderer instance in use.

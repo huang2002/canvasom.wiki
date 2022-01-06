@@ -9,7 +9,7 @@ type FlowDirection = 'x' | 'y';
 /**
  * Type of options of {@link FlowNode}.
  */
-type FlowNodeOptions<EventType extends CanvasNodeEvent> = (CanvasNodeOptions<EventType> & Partial<{
+type FlowNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Events> & Partial<{
     /**
      * Flow direction.
      * @default 'x'
@@ -25,12 +25,12 @@ type FlowNodeOptions<EventType extends CanvasNodeEvent> = (CanvasNodeOptions<Eve
 /**
  * Class of container nodes that make child nodes align like flows.
  */
-class FlowNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends CanvasNode<EventType> {
+class FlowNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends CanvasNode<Events> {
 
     /**
      * Constructor of {@link FlowNode}.
      */
-    constructor(options?: FlowNodeOptions<EventType>);
+    constructor(options?: FlowNodeOptions<Events>);
 
     /**
      * Flow direction.

@@ -4,7 +4,7 @@
 /**
  * Type of options of {@link TextNode}.
  */
-type TextNodeOptions<EventType extends CanvasNodeEvent> = (CanvasNodeOptions<EventType> & Partial<{
+type TextNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Events> & Partial<{
     /**
      * The text content.
      * @default ''
@@ -15,12 +15,12 @@ type TextNodeOptions<EventType extends CanvasNodeEvent> = (CanvasNodeOptions<Eve
 /**
  * Class of text nodes.
  */
-class TextNode<EventType extends CanvasNodeEvent = CanvasNodeEvent> extends CanvasNode<EventType> {
+class TextNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends CanvasNode<Events> {
 
     /**
      * Constructor of {@link TextNode}.
      */
-    constructor(options?: TextNodeOptions<EventType>);
+    constructor(options?: TextNodeOptions<Events>);
 
     /**
      * The text content.
