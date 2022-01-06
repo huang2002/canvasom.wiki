@@ -37,6 +37,9 @@ namespace Utils {
         const SUPPORTS_TOUCH_EVENTS: boolean;
     }
 
+    /**
+     * Extract value types from specific map type.
+     */
     type ValueType<T extends {}> = T[keyof T];
 
     /**
