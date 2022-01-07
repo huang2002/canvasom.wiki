@@ -1,12 +1,14 @@
 # API Reference
 
 - [common/Bounds](Bounds)
+- [common/Schedule](Schedule)
 - [common/Style](Style)
 - [common/Utils](Utils)
 - [core/CanvasNode](CanvasNode)
 - [core/CanvasRoot](CanvasRoot)
 - [core/Renderer](Renderer)
 - [graphic/ArcNode](ArcNode)
+- [graphic/ImageNode](ImageNode)
 - [graphic/RectNode](RectNode)
 - [graphic/SectorNode](SectorNode)
 - [graphic/ShapeNode](ShapeNode)
