@@ -66,7 +66,7 @@ class SectorNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Sha
     /**
      * @override CanvasNode.beforeUpdate
      */
-    protected beforeUpdate(): void;
+    protected beforeUpdate(timeStamp: number): void;
 
     /**
      * @override ShapeNode.path

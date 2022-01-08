@@ -53,6 +53,6 @@ class FlowNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canva
     /**
      * @override CanvasNode.updateLayout
      */
-    protected updateLayout(): void;
+    protected updateLayout(timeStamp: number): void;
 }
 ```

@@ -2,6 +2,53 @@
 
 ```ts
 /**
+ * Type of options of `CanvasNode.animate`
+ * and `CanvasNode.animateStyle`.
+ */
+interface AnimateOptions<TargetType extends {}> {
+    /**
+     * The key of the property to animate.
+     * (The property value must be a number.)
+     */
+    key: keyof TargetType;
+    /**
+     * Start value.
+     * @default thisNode[key]
+     */
+    from?: number;
+    /**
+     * End value.
+     */
+    to: number;
+    /**
+     * Duration of animation. (ms)
+     * @default 1000
+     */
+    duration?: number;
+    /**
+     * The timing function to use.
+     * @default Timing.linear
+     */
+    timing?: TimingFunction;
+    /**
+     * The root node of this node.
+     * (When this is provided,
+     * `root.updateAndRender` will be invoked
+     * on animation update.)
+     */
+    root?: CanvasRoot;
+    /**
+     * Start timeStamp.
+     * @default Schedule.getTimeStamp()
+     */
+    timeStamp?: number;
+    /**
+     * Addition callback.
+     */
+    callback?: AnimationCallback;
+}
+
+/**
  * Type of data of pinter events on canvas nodes.
  */
 interface CanvasPointerEventData {
@@ -148,7 +195,7 @@ type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
      * Whether the node should be rendered.
      * @default true
      */
-    visibility: boolean;
+    visible: boolean;
     /**
      * Whether the node is interactive.
      * @default false
@@ -229,7 +276,7 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
      * Whether the node should be rendered.
      * @default true
      */
-    visibility: boolean;
+    visible: boolean;
     /**
      * Whether the node is interactive.
      * @default false
@@ -355,29 +402,34 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
      * A hook invoked before any other update.
      * (optional)
      */
-    protected beforeUpdate?(): void;
+    protected beforeUpdate?(timeStamp: number): void;
 
     /**
      * A hook invoked during updating.
      * (optional; typically used to update layout)
      */
-    protected updateLayout?(): void;
+    protected updateLayout?(timeStamp: number): void;
 
     /**
      * A hook invoked after update finishes.
      * (optional)
      */
-    protected afterUpdate?(): void;
+    protected afterUpdate?(timeStamp: number): void;
 
     /**
-     * Update this node following the procedures below:
+     * Update this node synchronously following the procedures below:
      * 1. Invoke `beforeUpdate` on this node and child nodes;
      * 2. Update layout:
      *     - Compute layout of this node;
      *     - Invoke `updateLayout` on this node;
      *     - repeat on child nodes;
      * 3. Invoke `afterUpdate` on this node and child nodes.
-     * (This method is bound to the instance automatically.)
+     */
+    updateSync(timeStamp: number): void;
+
+    /**
+     * Update this node asynchronously.
+     * (equal to `Schedule.update(thisNode)`)
      */
     update(): void;
 
@@ -390,16 +442,20 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     protected renderSelf?(renderer: Renderer): void;
 
     /**
-     * Render the node and its child nodes.
-     * (Invokes {@link renderSelf} internally
-     * and is bound to the instance automatically.)
+     * Render the node and its child nodes synchronously.
+     * (Invokes {@link renderSelf} internally.)
      */
-    render(renderer: Renderer): void;
+    renderSync(renderer: Renderer): void;
 
     /**
      * Returns `true` if (x, y) is inside the bounds of this node.
      * (You can override this to achieve more precise detection.)
      */
     containsPoint(x: number, y: number): boolean;
+
+    /**
+     * Animate specific property.
+     */
+    animate(options: AnimateOptions<this>): Animation;
 }
 ```

@@ -110,7 +110,7 @@ class ImageNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canv
     /**
      * @override CanvasNode.beforeUpdate
      */
-    protected beforeUpdate(): void;
+    protected beforeUpdate(timeStamp: number): void;
 
     /**
      * @override CanvasNode.renderSelf

@@ -53,7 +53,7 @@ class RectNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Shape
     /**
      * @override CanvasNode.beforeUpdate
      */
-    protected beforeUpdate(): void;
+    protected beforeUpdate(timeStamp: number): void;
 
     /**
      * @override ShapeNode.path

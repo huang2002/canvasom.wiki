@@ -1,7 +1,33 @@
 # Schedule
 
 ```ts
+/**
+ * Type of time stamp getters.
+ */
+type TimeStampGetter = () => void;
+
+/**
+ * Schedule-related APIs.
+ * (For each tick, update animations,
+ * update nodes, and render the roots.)
+ */
 namespace Schedule {
+
+    /**
+     * Get current time stamp. (mutable)
+     */
+    let getTimeStamp: () => number;
+
+    /**
+     * Add the given animation to update list.
+     * (The animation will be updated asynchronously.)
+     */
+    const animate: (animation: Animation) => void;
+
+    /**
+     * Remove the given animation from update list.
+     */
+    const cancelAnimation: (animation: Animation) => void;
 
     /**
      * Add the given node to update list.

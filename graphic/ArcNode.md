@@ -66,7 +66,7 @@ class ArcNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends ShapeN
     /**
      * @override CanvasNode.beforeUpdate
      */
-    protected beforeUpdate(): void;
+    protected beforeUpdate(timeStamp: number): void;
 
     /**
      * @override ShapeNode.path

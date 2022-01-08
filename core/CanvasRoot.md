@@ -94,7 +94,7 @@ class CanvasRoot<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Can
     /**
      * @override CanvasNode.beforeUpdate
      */
-    protected beforeUpdate(): void;
+    protected beforeUpdate(timeStamp: number): void;
 
     /**
      * @override CanvasNode.renderSelf
@@ -103,14 +103,23 @@ class CanvasRoot<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Can
 
     /**
      * Render the child nodes using `this.renderer`.
-     * (This method is bound to the instance automatically.)
-     * @override CanvasNode.render
+     * @override CanvasNode.renderSync
+     */
+    renderSync(): void;
+
+    /**
+     * Render this node asynchronously.
+     * (equal to `Schedule.render(thisNode)`)
      */
     render(): void;
 
     /**
+     * Invokes `this.updateSync` & `this.renderSync`.
+     */
+    updateAndRenderSync(timeStamp: number): void;
+
+    /**
      * Invokes `this.update` & `this.render`.
-     * (This method is bound to the instance automatically.)
      */
     updateAndRender(): void;
 

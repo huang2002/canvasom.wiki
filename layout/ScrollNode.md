@@ -163,7 +163,7 @@ class ScrollNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Can
     /**
      * @override CanvasNode.updateLayout
      */
-    protected updateLayout(): void;
+    protected updateLayout(timeStamp: number): void;
 
     /**
      * Attach event listeners.
