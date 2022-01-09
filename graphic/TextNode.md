@@ -10,6 +10,13 @@ type TextNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Event
      * @default ''
      */
     content: string;
+    /**
+     * Whether the text should be rendered
+     * from left to right.
+     * (This only affects text align.)
+     * @default true
+     */
+    ltr: boolean;
 }>);
 
 /**
@@ -27,6 +34,14 @@ class TextNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canva
      * @default ''
      */
     content: string;
+
+    /**
+     * Whether the text should be rendered
+     * from left to right.
+     * (This only affects text align.)
+     * @default true
+     */
+    ltr: boolean;
 
     /**
      * @override CanvasNode.renderSelf

@@ -21,6 +21,13 @@ type RectNodeOptions<Events extends CanvasNodeEvents> = (ShapeNodeOptions<Events
      * @default 0
      */
     radius: number;
+    /**
+     * Whether to set `width` and `height` to
+     * `bounds.width` and `bounds.height` on update.
+     * (Try this with stretch options!)
+     * @default false
+     */
+    pendingSize: boolean;
 }>);
 
 /**
@@ -49,6 +56,14 @@ class RectNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Shape
      * @default 0
      */
     radius: number;
+
+    /**
+     * Whether to set `width` and `height` to
+     * `bounds.width` and `bounds.height` on update.
+     * (Try this with stretch options!)
+     * @default false
+     */
+    pendingSize: boolean;
 
     /**
      * @override CanvasNode.beforeUpdate

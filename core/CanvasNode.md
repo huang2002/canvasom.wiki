@@ -188,11 +188,19 @@ type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
      */
     boundsHeight: number;
     /**
-     * Automatically resize on update
-     * to fill the parent node.
-     * @default false
+     * If this is a number, the width of the node
+     * will be adjusted before update so that
+     * `thisBounds.width / parentBounds.width === stretchX`.
+     * @default null
      */
-    autoStretch: boolean;
+    stretchX: number | null;
+    /**
+     * If this is a number, the height of the node
+     * will be adjusted before update so that
+     * `thisBounds.height / parentBounds.height === stretchY`.
+     * @default null
+     */
+    stretchY: number | null;
     /**
      * The positioning mode of this node.
      * @default 'relative'
@@ -229,7 +237,7 @@ type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
      * (eventName -> listener | listenerRecord)
      * @example
      * ```js
-     * COM.create(COM.Rect, {
+     * COM.create(COM.RectNode, {
      *     // ...
      *     listeners: {
      *         click: clickListener, // listener
@@ -274,11 +282,20 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     offsetY: number;
 
     /**
-     * Automatically resize on update
-     * to fill the parent node.
-     * @default false
+     * If this is a number, the width of the node
+     * will be adjusted before update so that
+     * `thisBounds.width / parentBounds.width === stretchX`.
+     * @default null
      */
-    autoStretch: boolean;
+    stretchX: number | null;
+
+    /**
+     * If this is a number, the height of the node
+     * will be adjusted before update so that
+     * `thisBounds.height / parentBounds.height === stretchY`.
+     * @default null
+     */
+    stretchY: number | null;
 
     /**
      * The positioning mode of this node.
@@ -439,7 +456,7 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
 
     /**
      * Update this node synchronously following the procedures below:
-     * 1. Automatically stretch if `this.autoStretch` is `true`;
+     * 1. Automatically stretch according to `this.stretch`;
      * 2. Invoke `beforeUpdate` on this node and child nodes;
      * 3. Update layout:
      *     - Compute layout of this node;
