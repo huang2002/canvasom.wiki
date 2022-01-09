@@ -141,6 +141,8 @@ namespace Style {
      * Compute child style properties
      * from child node's `style`
      * and parent node's `computedStyle`.
+     * (non-inheritable properties: `fillStyle`,
+     * `strokeStyle` and `shadowColor`)
      */
     const compute: (output: CanvasStyle, parentStyle: CanvasStyle, childStyle: Partial<CanvasStyle>) => void;
 }

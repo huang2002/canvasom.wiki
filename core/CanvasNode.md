@@ -32,9 +32,10 @@ interface AnimateOptions<TargetType extends {}> {
     timing?: TimingFunction;
     /**
      * The root node of this node.
-     * (When this is provided,
+     * (When this is available,
      * `root.updateAndRender` will be invoked
      * on animation update.)
+     * @default this.getRoot()
      */
     root?: CanvasRoot;
     /**
@@ -187,6 +188,12 @@ type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
      */
     boundsHeight: number;
     /**
+     * Automatically resize on update
+     * to fill the parent node.
+     * @default false
+     */
+    autoStretch: boolean;
+    /**
      * The positioning mode of this node.
      * @default 'relative'
      */
@@ -265,6 +272,13 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
      * @default 0
      */
     offsetY: number;
+
+    /**
+     * Automatically resize on update
+     * to fill the parent node.
+     * @default false
+     */
+    autoStretch: boolean;
 
     /**
      * The positioning mode of this node.
@@ -367,6 +381,12 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     setListeners(listeners: Partial<Utils.EventListeners<Events>>): void;
 
     /**
+     * Get the root node.
+     * (Returns `null` if not available.)
+     */
+    getRoot(): CanvasRoot<Events> | null;
+
+    /**
      * Returns `(node === this) ||
      * (node.parentNode && this.containsChild(node.parentNode))`.
      */
@@ -399,7 +419,8 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     broadcast(event: Utils.ValueType<Events>): this;
 
     /**
-     * A hook invoked before any other update.
+     * A hook invoked right after automatic stretch
+     * and before any other update.
      * (optional)
      */
     protected beforeUpdate?(timeStamp: number): void;
@@ -418,12 +439,13 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
 
     /**
      * Update this node synchronously following the procedures below:
-     * 1. Invoke `beforeUpdate` on this node and child nodes;
-     * 2. Update layout:
+     * 1. Automatically stretch if `this.autoStretch` is `true`;
+     * 2. Invoke `beforeUpdate` on this node and child nodes;
+     * 3. Update layout:
      *     - Compute layout of this node;
      *     - Invoke `updateLayout` on this node;
      *     - repeat on child nodes;
-     * 3. Invoke `afterUpdate` on this node and child nodes.
+     * 4. Invoke `afterUpdate` on this node and child nodes.
      */
     updateSync(timeStamp: number): void;
 
