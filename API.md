@@ -17,6 +17,7 @@
 - [layout/AlignNode](AlignNode)
 - [layout/FlowNode](FlowNode)
 - [layout/ScrollNode](ScrollNode)
+- [utils/animate](animate)
 - [utils/Animation](Animation)
 - [utils/create](create)
 - [utils/Timing](Timing)

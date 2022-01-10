@@ -2,54 +2,6 @@
 
 ```ts
 /**
- * Type of options of `CanvasNode.animate`
- * and `CanvasNode.animateStyle`.
- */
-interface AnimateOptions<TargetType extends {}> {
-    /**
-     * The key of the property to animate.
-     * (The property value must be a number.)
-     */
-    key: keyof TargetType;
-    /**
-     * Start value.
-     * @default thisNode[key]
-     */
-    from?: number;
-    /**
-     * End value.
-     */
-    to: number;
-    /**
-     * Duration of animation. (ms)
-     * @default 1000
-     */
-    duration?: number;
-    /**
-     * The timing function to use.
-     * @default Timing.linear
-     */
-    timing?: TimingFunction;
-    /**
-     * The root node of this node.
-     * (When this is available,
-     * `root.updateAndRender` will be invoked
-     * on animation update.)
-     * @default this.getRoot()
-     */
-    root?: CanvasRoot;
-    /**
-     * Start timeStamp.
-     * @default Schedule.getTimeStamp()
-     */
-    timeStamp?: number;
-    /**
-     * Addition callback.
-     */
-    callback?: AnimationCallback;
-}
-
-/**
  * Type of data of pinter events on canvas nodes.
  */
 interface CanvasPointerEventData {
@@ -233,7 +185,7 @@ type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
      */
     noUpdate: boolean;
     /**
-     * Set a few event listeners.
+     * Add a few event listeners by providing a dict.
      * (eventName -> listener | listenerRecord)
      * @example
      * ```js
@@ -249,7 +201,7 @@ type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
      * });
      * ```
      */
-    listeners: Partial<Utils.EventListeners<Events>>;
+    listeners: Partial<EventListeners<Events>>;
 }>;
 /**
  * Class of canvas object nodes.
@@ -335,7 +287,6 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
 
     /**
      * Whether this is a root node.
-     * (Root nodes can not have parent nodes.)
      */
     protected isRoot: boolean;
 
@@ -393,11 +344,6 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     get computedStyle(): CanvasStyle;
 
     /**
-     * @see CanvasNodeOptions.listeners
-     */
-    setListeners(listeners: Partial<Utils.EventListeners<Events>>): void;
-
-    /**
      * Get the root node.
      * (Returns `null` if not available.)
      */
@@ -410,7 +356,7 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     containsChild(node: CanvasNode<Events>): boolean;
 
     /**
-     * Removes a child node.
+     * Remove a child node.
      */
     removeChild(node: CanvasNode<Events>): void;
 
@@ -491,10 +437,5 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
      * (You can override this to achieve more precise detection.)
      */
     containsPoint(x: number, y: number): boolean;
-
-    /**
-     * Animate specific property.
-     */
-    animate(options: AnimateOptions<this>): Animation;
 }
 ```

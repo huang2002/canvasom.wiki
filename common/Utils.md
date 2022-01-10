@@ -43,13 +43,6 @@ namespace Utils {
     type ValueType<T extends {}> = T[keyof T];
 
     /**
-     * Map the given event type to a listener description dict.
-     */
-    type EventListeners<Events extends EventMap> = {
-        [Name in keyof Events]: (EventListener<Events[Name]> | ListenerRecord<Events[Name]>);
-    };
-
-    /**
      * Emits an event following the given target path.
      * (From the last one to the first one;
      * stops if the event is stopped by `event.stop`.)
