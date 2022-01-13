@@ -17,21 +17,16 @@ const renderer = new COM.Renderer({
 const root = new COM.CanvasRoot({ renderer });
 
 root.appendChild(
-    COM.create(COM.AlignNode, {
-        boundsWidth: root.width,
-        boundsHeight: root.height,
-        alignX: 'center',
-        alignY: 'center',
-    }, [
-        COM.create(COM.TextNode, {
-            content: 'hello world',
-            style: {
-                fillStyle: '#000',
-                textAlign: 'center',
-                textBaseline: 'middle',
-            },
-        }),
-    ])
+    COM.create(COM.TextNode, {
+        stretchX: 1,
+        stretchY: 1,
+        content: 'hello world',
+        style: {
+            fillStyle: '#000',
+            textAlign: 'center',
+            textBaseline: 'middle',
+        },
+    }),
 );
 
 root.updateAndRender();
