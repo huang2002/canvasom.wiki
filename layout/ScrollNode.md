@@ -77,6 +77,11 @@ class ScrollNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Can
     constructor(options?: ScrollNodeOptions<Events>);
 
     /**
+     * @override CanvasNode.tag
+     */
+    readonly tag = "scroll";
+
+    /**
      * Scrollable width.
      * @default 0
      */

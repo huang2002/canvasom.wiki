@@ -33,6 +33,11 @@ class AlignNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canv
     constructor(options?: AlignNodeOptions<Events>);
 
     /**
+     * @override CanvasNode.tag
+     */
+    readonly tag = "align";
+
+    /**
      * Horizontal align.
      * @default 'begin'
      */

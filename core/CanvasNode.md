@@ -122,6 +122,16 @@ type CanvasNodePosition = 'relative' | 'absolute';
  */
 type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
     /**
+     * The unique identity of the node.
+     * @default ''
+     */
+    id: string;
+    /**
+     * The class names of the node.
+     * @default []
+     */
+    classNames: string[];
+    /**
      * The x-offset of this node.
      * @default 0
      */
@@ -220,6 +230,24 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
      * The bounds of this node.
      */
     readonly bounds: Bounds;
+
+    /**
+     * The tag name of the node.
+     * @default ''
+     */
+    readonly tag: string;
+
+    /**
+     * The unique identity of the node.
+     * @default ''
+     */
+    id: string;
+
+    /**
+     * The class names of the node.
+     * @default []
+     */
+    classNames: string[];
 
     /**
      * The x-offset of this node.

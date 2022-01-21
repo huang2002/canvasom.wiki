@@ -39,6 +39,11 @@ class SectorNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Sha
     constructor(options?: SectorNodeOptions<Events>);
 
     /**
+     * @override CanvasNode.tag
+     */
+    readonly tag = "sector";
+
+    /**
      * The start angle of the sector. (radian)
      * @default 0
      */

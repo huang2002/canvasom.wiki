@@ -62,6 +62,11 @@ class ImageNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canv
     constructor(options?: ImageNodeOptions<Events>);
 
     /**
+     * @override CanvasNode.tag
+     */
+    readonly tag = "image";
+
+    /**
      * Image source.
      * @default null
      */

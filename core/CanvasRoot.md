@@ -51,6 +51,11 @@ class CanvasRoot<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Can
     constructor(options?: CanvasRootOptions<Events>);
 
     /**
+     * @override CanvasNode.tag
+     */
+    readonly tag = "root";
+
+    /**
      * The renderer instance in use.
      */
     renderer: Renderer;

@@ -30,6 +30,11 @@ class TextNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canva
     constructor(options?: TextNodeOptions<Events>);
 
     /**
+     * @override CanvasNode.tag
+     */
+    readonly tag = "text";
+
+    /**
      * The text content.
      * @default ''
      */

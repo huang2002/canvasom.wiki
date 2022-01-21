@@ -39,6 +39,11 @@ class ArcNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends ShapeN
     constructor(options?: ArcNodeOptions<Events>);
 
     /**
+     * @override CanvasNode.tag
+     */
+    readonly tag = "arc";
+
+    /**
      * The start angle of the arc. (radian)
      * @default 0
      */

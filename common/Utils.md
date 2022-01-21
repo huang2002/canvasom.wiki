@@ -48,5 +48,21 @@ namespace Utils {
      * stops if the event is stopped by `event.stop`.)
      */
     const bubbleEvent: (event: ValueType<CanvasNodeEvents>, targetPath: CanvasNode[]) => void;
+
+    /**
+     * Select a descendent node with specific id.
+     * (Returns `null` if not found.)
+     */
+    const selectId: (id: string, node: CanvasNode) => CanvasNode | null;
+
+    /**
+     * Select descendent nodes with specific tag name.
+     */
+    const selectTag: (tag: string, node: CanvasNode, output?: CanvasNode<CanvasNodeEvents>[] | undefined) => CanvasNode[];
+
+    /**
+     * Select descendent nodes with specific class name.
+     */
+    const selectClass: (className: string, node: CanvasNode, output?: CanvasNode<CanvasNodeEvents>[] | undefined) => CanvasNode[];
 }
 ```

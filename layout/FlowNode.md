@@ -33,6 +33,11 @@ class FlowNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canva
     constructor(options?: FlowNodeOptions<Events>);
 
     /**
+     * @override CanvasNode.tag
+     */
+    readonly tag = "flow";
+
+    /**
      * Flow direction.
      * @default 'x'
      */
