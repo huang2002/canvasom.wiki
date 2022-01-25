@@ -27,7 +27,7 @@ type RectNodeOptions<Events extends CanvasNodeEvents> = (ShapeNodeOptions<Events
      * (Try this with stretch options!)
      * @default false
      */
-    pendingSize: boolean;
+    smartSize: boolean;
 }>);
 
 /**
@@ -68,7 +68,7 @@ class RectNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Shape
      * (Try this with stretch options!)
      * @default false
      */
-    pendingSize: boolean;
+    smartSize: boolean;
 
     /**
      * @override CanvasNode.beforeUpdate

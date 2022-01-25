@@ -49,6 +49,13 @@ type ImageNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Even
      * @default 0
      */
     destinationHeight: number;
+    /**
+     * Whether to set `destinationWidth` and `destinationHeight` to
+     * `bounds.width` and `bounds.height` on update.
+     * (Try this with stretch options!)
+     * @default false
+     */
+    smartSize: boolean;
 }>);
 
 /**
@@ -86,31 +93,39 @@ class ImageNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canv
 
     /**
      * Image width in source.
-     * (`image.width` will be used if this is set to zero.)
+     * (Default to `image.width`.)
      * @default 0
      */
     sourceWidth: number;
 
     /**
      * Image height in source.
-     * (`image.height` will be used if this is set to zero.)
+     * (Default to `image.height`.)
      * @default 0
      */
     sourceHeight: number;
 
     /**
      * Destination width.
-     * (`image.width` will be used if this is set to zero.)
+     * (Default to `this.sourceWidth`.)
      * @default 0
      */
     destinationWidth: number;
 
     /**
      * Destination height.
-     * (`image.height` will be used if this is set to zero.)
+     * (Default to `this.sourceHeight`.)
      * @default 0
      */
     destinationHeight: number;
+
+    /**
+     * Whether to set `destinationWidth` and `destinationHeight` to
+     * `bounds.width` and `bounds.height` on update.
+     * (Try this with stretch options!)
+     * @default false
+     */
+    smartSize: boolean;
 
     /**
      * @override CanvasNode.beforeUpdate

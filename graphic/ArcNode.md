@@ -26,6 +26,13 @@ type ArcNodeOptions<Events extends CanvasNodeEvents> = (ShapeNodeOptions<Events>
      * @default false
      */
     clockwise: boolean;
+    /**
+     * Whether to set `radius` to
+     * `Math.min(bounds.width, bounds.height) / 2` on update.
+     * (Try this with stretch options!)
+     * @default false
+     */
+    smartSize: boolean;
 }>);
 
 /**
@@ -60,6 +67,14 @@ class ArcNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends ShapeN
      * @default 0
      */
     radius: number;
+
+    /**
+     * Whether to set `radius` to
+     * `Math.min(bounds.width, bounds.height) / 2` on update.
+     * (Try this with stretch options!)
+     * @default false
+     */
+    smartSize: boolean;
 
     /**
      * Whether the direction is clockwise,
