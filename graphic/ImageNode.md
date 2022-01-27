@@ -71,7 +71,7 @@ class ImageNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canv
     /**
      * @override CanvasNode.tag
      */
-    readonly tag = "image";
+    readonly tag: string;
 
     /**
      * Image source.

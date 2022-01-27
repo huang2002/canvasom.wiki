@@ -43,7 +43,7 @@ class RectNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Shape
     /**
      * @override CanvasNode.tag
      */
-    readonly tag = "rect";
+    readonly tag: string;
 
     /**
      * The width of the rectangle.

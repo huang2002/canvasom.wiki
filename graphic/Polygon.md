@@ -24,7 +24,7 @@ class PolygonNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Sh
     /**
      * @override CanvasNode.tag
      */
-    readonly tag = "polygon";
+    readonly tag: string;
 
     /**
      * @override ShapeNode.closePath
