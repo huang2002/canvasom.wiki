@@ -28,6 +28,19 @@ class Vector {
     static from(vector: VectorLike): Vector;
 
     /**
+     * Get a random normalized vector.
+     * (Default `startAngle`: 0; `endAngle`: )
+     */
+    static random(startAngle?: number, endAngle?: number): Vector;
+
+    /**
+     * vector1 += vector0 * (k1 / (Math.abs(k1) + Math.abs(k2))) * scale
+     * vector2 += vector0 * (k2 / (Math.abs(k1) + Math.abs(k2))) * scale
+     * (Default scale: 1)
+     */
+    static distribute(vector0: VectorLike, vector1: VectorLike, vector2: VectorLike, k1: number, k2: number, scale?: number): void;
+
+    /**
      * Constructor of {@link Vector}.
      */
     constructor();
@@ -63,6 +76,11 @@ class Vector {
     clone(): Vector;
 
     /**
+     * Normalize the vector.
+     */
+    normalize(): this;
+
+    /**
      * Add (dx, dy) to the vector.
      */
     add(dx: number, dy: number): this;
@@ -71,6 +89,16 @@ class Vector {
      * Add the given vector to this vector.
      */
     addVector(vector: VectorLike): this;
+
+    /**
+     * Subtract (dx, dy) from the vector.
+     */
+    sub(dx: number, dy: number): this;
+
+    /**
+     * Subtract the given vector from this vector.
+     */
+    subVector(vector: VectorLike): this;
 
     /**
      * Scale the vector.
@@ -86,6 +114,12 @@ class Vector {
      * Scale the vector by providing a vector (scaleX, scaleY).
      */
     scaleVector(vector: VectorLike): this;
+
+    /**
+     * Reverse the vector.
+     * ((x, y) -> (-x, -y))
+     */
+    reverse(): this;
 
     /**
      * Rotate anticlockwisely by `rad`.
@@ -107,5 +141,20 @@ class Vector {
      * Returns the cross production of `this` and `vector`.
      */
     cross(vector: VectorLike): number;
+
+    /**
+     * Get the projection of this vector on specific direction.
+     */
+    project(direction: VectorLike): number;
+
+    /**
+     * Get the vector projection of this vector on specific direction.
+     */
+    projectVector(direction: VectorLike): Vector;
+
+    /**
+     * @override Object.toString
+     */
+    toString(fractionDigits?: number): string;
 }
 ```
