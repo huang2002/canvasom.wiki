@@ -8,7 +8,7 @@ type PolygonNodeOptions<Events extends CanvasNodeEvents> = (ShapeNodeOptions<Eve
     /**
      * The vertices of the polygon.
      */
-    vertices: VectorLike[];
+    vertices: Vector[];
 }>);
 
 /**
@@ -36,12 +36,12 @@ class PolygonNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Sh
      * Get the vertices of the polygon.
      * (Set them using `updateVertices`.)
      */
-    get vertices(): readonly VectorLike[];
+    get vertices(): readonly Vector[];
 
     /**
      * Update the vertices of the polygon.
      */
-    updateVertices(vertices: VectorLike[]): void;
+    updateVertices(vertices: Vector[]): void;
 
     /**
      * @override ShapeNode.path
