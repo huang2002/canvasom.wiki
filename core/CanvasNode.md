@@ -195,6 +195,11 @@ type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
      */
     noUpdate: boolean;
     /**
+     * Whether to skip update when the node is invisible.
+     * @default true
+     */
+    smartUpdate: boolean;
+    /**
      * Add a few event listeners by providing a dict.
      * (eventName -> listener | listenerRecord)
      * @example
@@ -312,6 +317,12 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
      * @default false
      */
     noUpdate: boolean;
+
+    /**
+     * Whether to skip update when the node is invisible.
+     * @default true
+     */
+    smartUpdate: boolean;
 
     /**
      * Whether this is a root node.
@@ -442,7 +453,7 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
 
     /**
      * Update this node asynchronously.
-     * (equal to `Schedule.update(thisNode)`)
+     * (equal to `!thisNode.noUpdate && Schedule.update(thisNode)`)
      */
     update(): void;
 
