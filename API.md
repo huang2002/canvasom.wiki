@@ -11,7 +11,7 @@
 - [core/Renderer](Renderer)
 - [graphic/ArcNode](ArcNode)
 - [graphic/ImageNode](ImageNode)
-- [graphic/Polygon](Polygon)
+- [graphic/PolygonNode](PolygonNode)
 - [graphic/RectNode](RectNode)
 - [graphic/SectorNode](SectorNode)
 - [graphic/ShapeNode](ShapeNode)

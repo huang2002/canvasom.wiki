@@ -81,6 +81,16 @@ class Vector {
     normalize(): this;
 
     /**
+     * Set the vector to (x, y).
+     */
+    set(x: number, y: number): this;
+
+    /**
+     * Set this vector to the given vector.
+     */
+    setVector(vector: VectorLike): this;
+
+    /**
      * Add (dx, dy) to the vector.
      */
     add(dx: number, dy: number): this;
