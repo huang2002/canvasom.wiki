@@ -81,6 +81,11 @@ class Vector {
     normalize(): this;
 
     /**
+     * Returns `true` if the vector is a zero vector.
+     */
+    isZero(): boolean;
+
+    /**
      * Set the vector to (x, y).
      */
     set(x: number, y: number): this;
@@ -98,7 +103,7 @@ class Vector {
     /**
      * Add the given vector to this vector.
      */
-    addVector(vector: VectorLike): this;
+    addVector(vector: VectorLike, scale?: number): this;
 
     /**
      * Subtract (dx, dy) from the vector.
@@ -108,7 +113,7 @@ class Vector {
     /**
      * Subtract the given vector from this vector.
      */
-    subVector(vector: VectorLike): this;
+    subVector(vector: VectorLike, scale?: number): this;
 
     /**
      * Scale the vector.
