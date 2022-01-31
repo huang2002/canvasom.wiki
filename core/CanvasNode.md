@@ -20,7 +20,7 @@ interface CanvasPointerEventData {
     /**
      * The interaction target.
      */
-    target: CanvasNode;
+    target: CanvasNode<any>;
     /**
      * The original DOM event.
      */
@@ -80,25 +80,6 @@ type CanvasWheelEventData = CanvasPointerEventData & {
 type CanvasWheelEvent = Event<'wheel', CanvasWheelEventData>;
 
 /**
- * Type of data of scroll event.
- */
-interface CanvasScrollEventData {
-    /**
-     * Scroll x. (clamped)
-     */
-    deltaX: number;
-    /**
-     * Scroll y. (clamped)
-     */
-    deltaY: number;
-}
-
-/**
- * Type of scroll events on canvas nodes.
- */
-type CanvasScrollEvent = Event<'scroll', CanvasScrollEventData>;
-
-/**
  * Type map of events on canvas nodes.
  */
 type CanvasNodeEvents = {
@@ -107,7 +88,6 @@ type CanvasNodeEvents = {
     pointerend: CanvasPointerEndEvent;
     click: CanvasClickEvent;
     wheel: CanvasWheelEvent;
-    scroll: CanvasScrollEvent;
 };
 
 /**

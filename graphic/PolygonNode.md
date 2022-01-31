@@ -12,7 +12,8 @@ type PolygonNodeOptions<Events extends CanvasNodeEvents> = (ShapeNodeOptions<Eve
 }>);
 
 /**
- * Class of polygonangle nodes.
+ * Class of polygon nodes.
+ * (You can set `closePath` to `false` to create polylines.)
  */
 class PolygonNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends ShapeNode<Events> {
 

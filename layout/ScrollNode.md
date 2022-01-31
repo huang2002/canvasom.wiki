@@ -2,6 +2,32 @@
 
 ```ts
 /**
+ * Type of data of scroll event.
+ */
+interface CanvasScrollEventData {
+    /**
+     * Scroll x. (clamped)
+     */
+    deltaX: number;
+    /**
+     * Scroll y. (clamped)
+     */
+    deltaY: number;
+}
+
+/**
+ * Type of scroll events on canvas nodes.
+ */
+type CanvasScrollEvent = Event<'scroll', CanvasScrollEventData>;
+
+/**
+ * Type map of events on scroll nodes.
+ */
+interface ScrollNodeEvents extends CanvasNodeEvents {
+    scroll: CanvasScrollEvent;
+}
+
+/**
  * Type of interaction modes of scroll nodes.
  */
 type ScrollMode = 'drag' | 'wheel' | 'both';
@@ -14,7 +40,7 @@ type ScrollDirection = 'none' | 'x' | 'y' | 'both';
 /**
  * Type of options of {@link ScrollNode}.
  */
-type ScrollNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Events> & Partial<{
+type ScrollNodeOptions<Events extends ScrollNodeEvents> = (CanvasNodeOptions<Events> & Partial<{
     /**
      * Scrollable width.
      * @default 0
@@ -42,7 +68,7 @@ type ScrollNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Eve
      * So, it's recommended to pass your canvas root here.)
      * @default this
      */
-    root: CanvasNode<Events>;
+    root: CanvasNode<any>;
     /**
      * Scroll scale of pixels.
      * @default 1
@@ -69,7 +95,7 @@ type ScrollNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Eve
 /**
  * Class of container nodes that act like scrollable views.
  */
-class ScrollNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends CanvasNode<Events> {
+class ScrollNode<Events extends ScrollNodeEvents = ScrollNodeEvents> extends CanvasNode<Events> {
 
     /**
      * Constructor of {@link ScrollNode}.
@@ -112,7 +138,7 @@ class ScrollNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Can
      * So, it's recommended to pass your canvas root here.)
      * @default this
      */
-    readonly root: CanvasNode<Events>;
+    readonly root: CanvasNode<any>;
 
     /**
      * Scroll scale of pixels.
