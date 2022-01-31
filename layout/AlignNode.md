@@ -20,6 +20,12 @@ type AlignNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Even
      * @default 'begin'
      */
     alignY: AlignMode;
+
+    /**
+     * @override CanvasNode.penetrable
+     * @default true
+     */
+    penetrable: boolean;
 }>);
 
 /**

@@ -20,6 +20,12 @@ type FlowNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Event
      * @default 0
      */
     gap: number;
+
+    /**
+     * @override CanvasNode.penetrable
+     * @default true
+     */
+    penetrable: boolean;
 }>);
 
 /**

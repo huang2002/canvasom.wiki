@@ -90,6 +90,11 @@ type ScrollNodeOptions<Events extends ScrollNodeEvents> = (CanvasNodeOptions<Eve
      * @default 'Shift'
      */
     shiftModifier: string | null;
+    /**
+     * @override CanvasNode.interactive
+     * @default true
+     */
+    interactive: boolean;
 }>);
 
 /**
