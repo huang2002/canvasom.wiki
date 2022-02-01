@@ -396,6 +396,22 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     insertBefore(referenceNode: CanvasNode<Events> | null, newNode: CanvasNode<Events>): this;
 
     /**
+     * Select a descendent node with specific id.
+     * (Returns `null` if not found.)
+     */
+    selectId(id: string): CanvasNode<Events> | null;
+
+    /**
+     * Select descendent nodes with specific class name.
+     */
+    selectClass(className: string): CanvasNode<Events>[];
+
+    /**
+     * Select descendent nodes with specific tag name.
+     */
+    selectTag(tag: string): CanvasNode<Events>[];
+
+    /**
      * Emit an event on this node
      * and repeat on child nodes.
      */
