@@ -28,6 +28,12 @@ class PolygonNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Sh
     readonly tag: string;
 
     /**
+     * The origin offset of the polygon.
+     * (Updated internally when vertices change.)
+     */
+    readonly originOffset: Vector;
+
+    /**
      * @override ShapeNode.closePath
      * @default true
      */

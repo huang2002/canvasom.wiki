@@ -121,6 +121,12 @@ type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
      * @default 0
      */
     offsetY: number;
+
+    /**
+     * The offset of this node.
+     * @default new Vector(offsetX, offsetY)
+     */
+    offset: Vector;
     /**
      * Set `bounds.width`.
      */
@@ -235,16 +241,9 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     classNames: string[];
 
     /**
-     * The x-offset of this node.
-     * @default 0
+     * The offset of this node.
      */
-    offsetX: number;
-
-    /**
-     * The y-offset of this node.
-     * @default 0
-     */
-    offsetY: number;
+    offset: Vector;
 
     /**
      * If this is a number, the width of the node
@@ -355,6 +354,26 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
      * The absolute y-offset of this node.
      */
     get y(): number;
+
+    /**
+     * Get `thisNode.offset.x`.
+     */
+    get offsetX(): number;
+
+    /**
+     * Set `thisNode.offset.x`.
+     */
+    set offsetX(offsetX: number);
+
+    /**
+     * Get `thisNode.offset.y`.
+     */
+    get offsetY(): number;
+
+    /**
+     * Set `thisNode.offset.y`.
+     */
+    set offsetY(offsetY: number);
 
     /**
      * Get computed style properties.
