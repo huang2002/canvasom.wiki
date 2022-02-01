@@ -305,7 +305,22 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     smartUpdate: boolean;
 
     /**
+     * The x offset in layout.
+     * (This should be set by layout parent nodes.)
+     * @default 0
+     */
+    layoutOffsetX: number;
+
+    /**
+     * The y offset in layout.
+     * (This should be set by layout parent nodes.)
+     * @default 0
+     */
+    layoutOffsetY: number;
+
+    /**
      * Whether this is a root node.
+     * (See {@link CanvasRoot}.)
      */
     protected isRoot: boolean;
 
@@ -320,20 +335,6 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
      * @default false
      */
     protected noChildRender: boolean;
-
-    /**
-     * The x offset in layout.
-     * (This should be set by layout parent nodes.)
-     * @default 0
-     */
-    protected layoutOffsetX: number;
-
-    /**
-     * The y offset in layout.
-     * (This should be set by layout parent nodes.)
-     * @default 0
-     */
-    protected layoutOffsetY: number;
 
     /**
      * A reference to the parent node.
