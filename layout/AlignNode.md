@@ -22,7 +22,7 @@ type AlignNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Even
     alignY: AlignMode;
 
     /**
-     * @override CanvasNode.penetrable
+     * @override CanvasNodeOptions.penetrable
      * @default true
      */
     penetrable: boolean;

@@ -9,6 +9,11 @@ type PolygonNodeOptions<Events extends CanvasNodeEvents> = (ShapeNodeOptions<Eve
      * The vertices of the polygon.
      */
     vertices: Vector[];
+    /**
+     * @override ShapeNodeOptions.closePath
+     * @default true
+     */
+    closePath: boolean;
 }>);
 
 /**
