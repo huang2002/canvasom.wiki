@@ -41,6 +41,11 @@ class Vector {
     static distribute(vector0: VectorLike, vector1: VectorLike, vector2: VectorLike, k1: number, k2: number, scale?: number): void;
 
     /**
+     * @returns Norm of (vector1 - vector2).
+     */
+    static distance(vector1: VectorLike, vector2: VectorLike): number;
+
+    /**
      * Constructor of {@link Vector}.
      */
     constructor();
