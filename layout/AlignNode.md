@@ -12,14 +12,19 @@ type AlignMode = 'begin' | 'center' | 'end';
 type AlignNodeOptions<Events extends CanvasNodeEvents> = (CanvasNodeOptions<Events> & Partial<{
     /**
      * Horizontal align.
-     * @default 'begin'
+     * @default options.align
      */
     alignX: AlignMode;
     /**
      * Vertical align.
-     * @default 'begin'
+     * @default options.align
      */
     alignY: AlignMode;
+    /**
+     * Default value of `alignX` and `alignY`.
+     * @default 'begin'
+     */
+    align: AlignMode;
 
     /**
      * @override CanvasNodeOptions.penetrable

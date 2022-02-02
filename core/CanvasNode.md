@@ -139,16 +139,21 @@ type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
      * If this is a number, the width of the node
      * will be adjusted before update so that
      * `thisBounds.width / parentBounds.width === stretchX`.
-     * @default null
+     * @default options.stretch
      */
     stretchX: number | null;
     /**
      * If this is a number, the height of the node
      * will be adjusted before update so that
      * `thisBounds.height / parentBounds.height === stretchY`.
-     * @default null
+     * @default options.stretch
      */
     stretchY: number | null;
+    /**
+     * Default value of `stretchX` and `stretchY`.
+     * @default null
+     */
+    stretch: number | null;
     /**
      * The positioning mode of this node.
      * @default 'relative'
