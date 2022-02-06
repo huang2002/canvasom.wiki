@@ -63,12 +63,27 @@ type ScrollNodeOptions<Events extends ScrollNodeEvents> = (CanvasNodeOptions<Eve
      */
     direction: ScrollDirection;
     /**
-     * The root node.
-     * (This influences the listening of pointer events.
-     * So, it's recommended to pass your canvas root here.)
-     * @default this
+     * The node that holds event listeners.
+     * @default options.root ?? this
      */
-    root: CanvasNode<any>;
+    eventRoot: CanvasNode<any>;
+    /**
+     * The node that should be updated on scrolling.
+     * (Set this to null to disable automatic update.)
+     * @default options.root
+     */
+    updateRoot: CanvasNode<any> | null;
+    /**
+     * The root node that should be rerendered on scrolling.
+     * (Set this to null to disable automatic rerender.)
+     * @default options.root
+     */
+    renderRoot: CanvasRoot<any> | null;
+    /**
+     * Default value of `eventRoot`, `updateRoot` and `renderRoot`.
+     * @default null
+     */
+    root: CanvasRoot<any> | null;
     /**
      * Scroll scale of pixels.
      * @default 1
@@ -138,12 +153,24 @@ class ScrollNode<Events extends ScrollNodeEvents = ScrollNodeEvents> extends Can
     direction: ScrollDirection;
 
     /**
-     * The root node.
-     * (This influences the listening of pointer events.
-     * So, it's recommended to pass your canvas root here.)
-     * @default this
+     * The node that holds event listeners.
+     * @default options.root ?? this
      */
-    readonly root: CanvasNode<any>;
+    readonly eventRoot: CanvasNode<any>;
+
+    /**
+     * The root node that should be updated on scrolling.
+     * (Set this to null to disable automatic update.)
+     * @default options.root
+     */
+    updateRoot: CanvasNode<any> | null;
+
+    /**
+     * The root node that should be rerendered on scrolling.
+     * (Set this to null to disable automatic rerender.)
+     * @default options.root
+     */
+    renderRoot: CanvasRoot<any> | null;
 
     /**
      * Scroll scale of pixels.

@@ -91,11 +91,11 @@ type CanvasNodeEvents = {
 };
 
 /**
- * Type of position parameters of canvas nodes.
+ * Type of offset mode of canvas nodes.
  * 'relative' - Relative to the parent node.
  * 'absolute' - Relative to the root node.
  */
-type CanvasNodePosition = 'relative' | 'absolute';
+type CanvasNodeOffsetMode = 'relative' | 'absolute';
 
 /**
  * Type of options of {@link CanvasNode}.
@@ -156,9 +156,10 @@ type CanvasNodeOptions<Events extends CanvasNodeEvents> = Partial<{
     stretch: number | null;
     /**
      * The positioning mode of this node.
+     * (Controls how `offset` functions.)
      * @default 'relative'
      */
-    position: CanvasNodePosition;
+    offsetMode: CanvasNodeOffsetMode;
     /**
      * Whether the node should be rendered.
      * @default true
@@ -223,6 +224,12 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     constructor(options?: CanvasNodeOptions<Events>);
 
     /**
+     * The absolute position of the node.
+     * (Relative to the root; updated internally.)
+     */
+    readonly position: Vector;
+
+    /**
      * The bounds of this node.
      */
     readonly bounds: Bounds;
@@ -268,9 +275,10 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
 
     /**
      * The positioning mode of this node.
+     * (Controls how `offset` functions.)
      * @default 'relative'
      */
-    position: CanvasNodePosition;
+    offsetMode: CanvasNodeOffsetMode;
 
     /**
      * Whether the node should be rendered.
@@ -349,16 +357,6 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
      * An array that contains the child nodes.
      */
     get childNodes(): readonly CanvasNode<Events>[];
-
-    /**
-     * The absolute x-offset of this node.
-     */
-    get x(): number;
-
-    /**
-     * The absolute y-offset of this node.
-     */
-    get y(): number;
 
     /**
      * Get `thisNode.offset.x`.

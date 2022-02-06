@@ -51,11 +51,13 @@ declare abstract class ShapeNode<Events extends CanvasNodeEvents = CanvasNodeEve
 
     /**
      * Illustrates the path of the shape.
+     * (Relative to `this.position`.)
      */
     abstract path(context: CanvasRenderingContext2D): void;
 
     /**
      * Returns `true` if (x, y) is in the path of the shape.
+     * (Relative to `this.position`.)
      * @override CanvasNode.containsPoint
      */
     containsPoint(x: number, y: number): boolean;
