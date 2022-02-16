@@ -9,22 +9,27 @@ type RendererOptions = Partial<{
      * The canvas element to use.
      * (If this is omitted, one will be created internally.)
      */
-    canvas?: HTMLCanvasElement;
+    canvas: HTMLCanvasElement;
     /**
      * Width of the view.
      * @default 480
      */
-    width?: number;
+    width: number;
     /**
      * Height of the view.
      * @default 320
      */
-    height?: number;
+    height: number;
     /**
      * Pixel ratio.
      * @default window.devicePixelRatio
      */
-    ratio?: number;
+    ratio: number;
+    /**
+     * Whether to invoke `initialize` in constructor.
+     * @default true
+     */
+    autoInitialize: boolean;
 }>;
 
 /**
@@ -73,6 +78,18 @@ class Renderer {
      * (Updated by `this.initialize`.)
      */
     get clientY(): number;
+
+    /**
+     * Get the scale x of the canvas positions.
+     * (Updated by `this.initialize`.)
+     */
+    get scaleX(): number;
+
+    /**
+     * Get the scale y of the canvas positions.
+     * (Updated by `this.initialize`.)
+     */
+    get scaleY(): number;
 
     /**
      * Resize the view.

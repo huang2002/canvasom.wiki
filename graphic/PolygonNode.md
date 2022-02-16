@@ -59,6 +59,7 @@ class PolygonNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Sh
      * @override ShapeNode.path
      */
     path(context: CanvasRenderingContext2D): void;
+
     /**
      * @override ShapeNode.containsPoint
      */
