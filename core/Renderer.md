@@ -30,6 +30,12 @@ type RendererOptions = Partial<{
      * @default true
      */
     autoInitialize: boolean;
+    /**
+     * Whether to automatically set
+     * the element style of the canvas.
+     * @default true
+     */
+    autoStyle: boolean;
 }>;
 
 /**
@@ -51,6 +57,13 @@ class Renderer {
      * The 2D rendering context in use.
      */
     readonly context: CanvasRenderingContext2D;
+
+    /**
+     * Whether to automatically set
+     * the element style of the canvas.
+     * @default true
+     */
+    autoStyle: boolean;
 
     /**
      * Current pixel ratio.
