@@ -45,14 +45,10 @@ interface AnimateOptions<TargetType extends CanvasNode<any>> {
      * @default Schedule.getTimeStamp()
      */
     timeStamp?: number;
-    /**
-     * Additional callback.
-     */
-    callback?: AnimationCallback;
 }
 
 /**
  * Animate specific property.
  */
-const animate: <TargetType extends CanvasNode<any>>(options: AnimateOptions<TargetType>) => Animation;
+const animate: <TargetType extends CanvasNode<any>>(options: AnimateOptions<TargetType>) => Animation<AnimationEvents>;
 ```

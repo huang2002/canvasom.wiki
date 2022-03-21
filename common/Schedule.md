@@ -22,12 +22,12 @@ namespace Schedule {
      * Add the given animation to update list.
      * (The animation will be updated asynchronously.)
      */
-    const animate: (animation: Animation) => void;
+    const animate: (animation: Animation<any>) => void;
 
     /**
      * Remove the given animation from update list.
      */
-    const cancelAnimation: (animation: Animation) => void;
+    const cancelAnimation: (animation: Animation<any>) => void;
 
     /**
      * Add the given node to update list.

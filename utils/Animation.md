@@ -2,57 +2,114 @@
 
 ```ts
 /**
- * Type of animation callback.
+ * Type of data of animation event.
  */
-type AnimationCallback = (currentValue: number) => void;
+interface AnimationEventData {
+    /**
+     * Current value. (In range [from, to].)
+     */
+    currentValue: number;
+    /**
+     * Current raw progress. (Linear; in range [0, 1].)
+     */
+    rawProgress: number;
+    /**
+     * Current progress. (`timing(rawProgress)`)
+     */
+    progress: number;
+}
+
+/**
+ * Emits when animation starts. (stoppable&cancelable)
+ */
+type AnimationStartEvent = Event<'start', AnimationEventData>;
+
+/**
+ * Emits when animation stops(pauses). (stoppable&cancelable)
+ */
+type AnimationStopEvent = Event<'stop', AnimationEventData>;
+
+/**
+ * Emits when animation resumes. (stoppable&cancelable)
+ */
+type AnimationResumeEvent = Event<'resume', AnimationEventData>;
+
+/**
+ * Emits when animation updates. (cancelable)
+ */
+type AnimationUpdateEvent = Event<'update', AnimationEventData>;
+
+/**
+ * Emits when animation finishes. (stoppable&cancelable)
+ */
+type AnimationFinishEvent = Event<'finish', AnimationEventData>;
+
+/**
+ * Type map of animation events.
+ */
+type AnimationEvents = {
+    start: AnimationStartEvent;
+    stop: AnimationStopEvent;
+    resume: AnimationResumeEvent;
+    update: AnimationUpdateEvent;
+    finish: AnimationFinishEvent;
+};
 
 /**
  * Type of options of {@link Animation}.
  */
-interface AnimationOptions {
+type AnimationOptions<Events extends AnimationEvents> = Partial<{
     /**
      * Start value.
+     * @default 0
      */
     from: number;
     /**
      * End value.
+     * @default 1
      */
     to: number;
     /**
      * Duration of animation. (ms)
      * @default 1000
      */
-    duration?: number;
+    duration: number;
     /**
      * The timing function to use.
      * @default Timing.linear
      */
-    timing?: TimingFunction;
+    timing: TimingFunction;
     /**
-     * The callback function
-     * that receives current value
-     * and responds to it.
+     * The callback that is automatically
+     * attached to `update` event.
      */
-    callback: AnimationCallback;
-}
+    callback: EventListener<Events['update']>;
+    /**
+     * Whether to emit `update` events when animation starts.
+     * @default true
+     */
+    updateOnStart: boolean;
+}>;
 
 /**
  * Class of animations.
  */
-class Animation {
+class Animation<Events extends AnimationEvents = AnimationEvents> extends EventEmitter<Events> {
 
     /**
      * Constructor of {@link Animation}.
      */
-    constructor(options: AnimationOptions);
+    constructor(options?: AnimationOptions<Events>);
 
     /**
      * Start value.
+     * @default 0
      */
     from: number;
 
     /**
      * End value.
+     * @default 1
      */
     to: number;
 
@@ -69,16 +126,30 @@ class Animation {
     timing: TimingFunction;
 
     /**
-     * The callback function
-     * that receives current value
-     * and responds to it.
+     * Whether to emit `update` events when animation starts.
+     * @default true
      */
-    callback: AnimationCallback;
+    updateOnStart: boolean;
 
     /**
      * Whether the animation is active.
      */
     get active(): boolean;
+
+    /**
+     * Current value. (In range [from, to].)
+     */
+    get currentValue(): number;
+
+    /**
+     * Current raw progress. (Linear; in range [0, 1].)
+     */
+    get rawProgress(): number;
+
+    /**
+     * Current progress. (`timing(rawProgress)`)
+     */
+    get progress(): number;
 
     /**
      * Start the animation.
@@ -102,7 +173,7 @@ class Animation {
      * Finish the animation.
      * (Executes `Schedule.cancelAnimation(this)` automatically.)
      */
-    finish(): void;
+    finish(timeStamp: number): void;
 
     /**
      * Update the animation.
