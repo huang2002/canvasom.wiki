@@ -459,6 +459,19 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     protected afterUpdate?(timeStamp: number): void;
 
     /**
+     * A hook invoked after locating.
+     */
+    protected afterLocating?(timeStamp: number): void;
+
+    /**
+     * Locate the node.
+     * (You can invoke this to re-locate nodes
+     * whose positions are changed in `updateLayout` or `afterUpdate`
+     * so that they will be rendered at newest positions.)
+     */
+    locate(timeStamp: number): void;
+
+    /**
      * Update this node synchronously following the procedures below:
      * 1. Automatically stretch according to `this.stretch`;
      * 2. Invoke `beforeUpdate` on this node and child nodes;
