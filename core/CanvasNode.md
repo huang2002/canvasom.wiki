@@ -403,6 +403,11 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
     removeChild(node: CanvasNode<Events>): void;
 
     /**
+     * Remove all child nodes.
+     */
+    clearChildNodes(): void;
+
+    /**
      * Append a new child node.
      */
     appendChild(node: CanvasNode<Events>): this;
