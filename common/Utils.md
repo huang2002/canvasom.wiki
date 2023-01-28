@@ -58,11 +58,11 @@ namespace Utils {
     /**
      * Select descendent nodes with specific tag name.
      */
-    const selectTag: (tag: string, node: CanvasNode<any>, output?: CanvasNode<any>[] | undefined) => CanvasNode<any>[];
+    const selectTag: (tag: string, node: CanvasNode<any>, output?: CanvasNode<any>[]) => CanvasNode<any>[];
 
     /**
      * Select descendent nodes with specific class name.
      */
-    const selectClass: (className: string, node: CanvasNode<any>, output?: CanvasNode<any>[] | undefined) => CanvasNode<any>[];
+    const selectClass: (className: string, node: CanvasNode<any>, output?: CanvasNode<any>[]) => CanvasNode<any>[];
 }
 ```

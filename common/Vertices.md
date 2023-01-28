@@ -28,6 +28,6 @@ namespace Vertices {
      * Create vertices of a rectangle.
      * (Default rotation: 0)
      */
-    const createRectangle: (width: number, height: number, rotation?: number | undefined) => Vector[];
+    const createRectangle: (width: number, height: number, rotation?: number) => Vector[];
 }
 ```
