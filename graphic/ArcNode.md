@@ -92,5 +92,10 @@ class ArcNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends ShapeN
      * @override ShapeNode.path
      */
     path(context: CanvasRenderingContext2D): void;
+
+    /**
+     * @override ShapeNode.getRecordOptions
+     */
+    getRecordOptions(): NodeRecordOptions;
 }
 ```

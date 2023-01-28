@@ -92,5 +92,10 @@ class SectorNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Sha
      * @override ShapeNode.path
      */
     path(context: CanvasRenderingContext2D): void;
+
+    /**
+     * @override ShapeNode.getRecordOptions
+     */
+    getRecordOptions(): NodeRecordOptions;
 }
 ```

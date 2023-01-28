@@ -52,5 +52,10 @@ class TextNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canva
      * @override CanvasNode.renderSelf
      */
     protected renderSelf(renderer: Renderer): void;
+
+    /**
+     * @override ShapeNode.getRecordOptions
+     */
+    getRecordOptions(): NodeRecordOptions;
 }
 ```

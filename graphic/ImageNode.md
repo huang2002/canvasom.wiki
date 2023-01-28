@@ -136,5 +136,10 @@ class ImageNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canv
      * @override CanvasNode.renderSelf
      */
     protected renderSelf(renderer: Renderer): void;
+
+    /**
+     * @override CanvasNode.getRecordOptions
+     */
+    getRecordOptions(): NodeRecordOptions;
 }
 ```

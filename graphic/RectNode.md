@@ -79,5 +79,10 @@ class RectNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Shape
      * @override ShapeNode.path
      */
     path(context: CanvasRenderingContext2D): void;
+
+    /**
+     * @override ShapeNode.getRecordOptions
+     */
+    getRecordOptions(): NodeRecordOptions;
 }
 ```

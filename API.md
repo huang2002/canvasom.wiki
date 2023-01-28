@@ -1,6 +1,7 @@
 # API Reference
 
 - [common/Bounds](Bounds)
+- [common/registry](registry)
 - [common/Schedule](Schedule)
 - [common/Style](Style)
 - [common/Utils](Utils)
@@ -23,4 +24,5 @@
 - [utils/animate](animate)
 - [utils/Animation](Animation)
 - [utils/create](create)
+- [utils/createFromRecord](createFromRecord)
 - [utils/Timing](Timing)

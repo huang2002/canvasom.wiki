@@ -237,5 +237,10 @@ class ScrollNode<Events extends ScrollNodeEvents = ScrollNodeEvents> extends Can
      * Detach event listeners.
      */
     detachListeners(): void;
+
+    /**
+     * @override CanvasNode.getRecordOptions
+     */
+    getRecordOptions(): NodeRecordOptions;
 }
 ```

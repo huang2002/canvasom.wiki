@@ -66,5 +66,10 @@ declare abstract class ShapeNode<Events extends CanvasNodeEvents = CanvasNodeEve
      * @override CanvasNode.renderSelf
      */
     protected renderSelf(renderer: Renderer): void;
+
+    /**
+     * @override CanvasNode.getRecordOptions
+     */
+    getRecordOptions(): NodeRecordOptions;
 }
 ```

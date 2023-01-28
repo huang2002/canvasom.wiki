@@ -7,8 +7,10 @@
 type PolygonNodeOptions<Events extends CanvasNodeEvents> = (ShapeNodeOptions<Events> & Partial<{
     /**
      * The vertices of the polygon.
+     * (If the given array starts with a number, then the array
+     * will be transformed by `Vertices.fromNumbers`.)
      */
-    vertices: Vector[];
+    vertices: Vector[] | number[];
     /**
      * @override ShapeNodeOptions.closePath
      * @default true
@@ -64,5 +66,10 @@ class PolygonNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Sh
      * @override ShapeNode.containsPoint
      */
     containsPoint(x: number, y: number): boolean;
+
+    /**
+     * @override ShapeNode.getRecordOptions
+     */
+    getRecordOptions(): NodeRecordOptions;
 }
 ```

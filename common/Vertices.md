@@ -7,10 +7,16 @@
 namespace Vertices {
 
     /**
-     * Create vertices from a number array.
-     * (Expect: [x0, y0, x1, y1, ...])
+     * Create vertices from an array of numbers.
+     * (Expected input: [x0, y0, x1, y1, ...])
      */
-    const fromArray: (array: number[]) => Vector[];
+    const fromNumbers: (numbers: number[]) => Vector[];
+
+    /**
+     * Convert vertices to an array of numbers.
+     * (Expected output: [x0, y0, x1, y1, ...])
+     */
+    const toNumbers: (vertices: readonly VectorLike[]) => number[];
 
     /**
      * Create vertices of a regular polygon.

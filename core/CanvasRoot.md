@@ -138,5 +138,10 @@ class CanvasRoot<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Can
      * Detach event listeners to the canvas.
      */
     detachListeners(): void;
+
+    /**
+     * @override CanvasNode.getRecordOptions
+     */
+    getRecordOptions(): NodeRecordOptions;
 }
 ```

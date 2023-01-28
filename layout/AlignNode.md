@@ -70,5 +70,10 @@ class AlignNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Canv
      * @override CanvasNode.updateLayout
      */
     protected updateLayout(timeStamp: number): void;
+
+    /**
+     * @override CanvasNode.getRecordOptions
+     */
+    getRecordOptions(): NodeRecordOptions;
 }
 ```

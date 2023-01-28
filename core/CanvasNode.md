@@ -513,5 +513,18 @@ class CanvasNode<Events extends CanvasNodeEvents = CanvasNodeEvents> extends Eve
      * (You can override this to achieve more precise detection.)
      */
     containsPoint(x: number, y: number): boolean;
+
+    /**
+     * Returns the options for record creation.
+     * (Remember to override this when declaring a subclass
+     * with extended options.)
+     */
+    getRecordOptions(): NodeRecordOptions;
+
+    /**
+     * Returns a record object that can be used to serialize this node.
+     * (Invokes `this.getRecordOptions` internally.)
+     */
+    toRecord(): NodeRecord;
 }
 ```
