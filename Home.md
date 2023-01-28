@@ -1,4 +1,4 @@
-# Documentation of `canvasom`
+# Documentation for `canvasom`
 
 > Canvas Object Model.
 
